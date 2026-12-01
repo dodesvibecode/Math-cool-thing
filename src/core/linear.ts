@@ -18,13 +18,13 @@ interface N {
   content?: MathNode;
 }
 
-function scale(l: Linear, k: Fraction): Linear {
+export function scaleLinear(l: Linear, k: Fraction): Linear {
   const coef: Record<string, Fraction> = {};
   for (const [v, c] of Object.entries(l.coef)) coef[v] = multiply(c, k) as Fraction;
   return { coef, const: multiply(l.const, k) as Fraction };
 }
 
-function combine(a: Linear, b: Linear, op: typeof add | typeof subtract): Linear {
+export function combineLinear(a: Linear, b: Linear, op: typeof add | typeof subtract): Linear {
   const coef: Record<string, Fraction> = {};
   for (const v of new Set([...Object.keys(a.coef), ...Object.keys(b.coef)])) {
     coef[v] = op(a.coef[v] ?? ZERO(), b.coef[v] ?? ZERO()) as Fraction;
@@ -53,18 +53,18 @@ export function toLinear(node: MathNode): Linear | null {
           case 'unaryPlus':
             return a;
           case 'unaryMinus':
-            return scale(a, fraction(-1));
+            return scaleLinear(a, fraction(-1));
           case 'add':
-            return combine(a, b, add);
+            return combineLinear(a, b, add);
           case 'subtract':
-            return combine(a, b, subtract);
+            return combineLinear(a, b, subtract);
           case 'multiply':
-            if (isConstant(a)) return scale(b, a.const);
-            if (isConstant(b)) return scale(a, b.const);
+            if (isConstant(a)) return scaleLinear(b, a.const);
+            if (isConstant(b)) return scaleLinear(a, b.const);
             return null;
           case 'divide':
             if (!isConstant(b) || isZero(b.const)) return null;
-            return scale(a, divide(fraction(1), b.const) as Fraction);
+            return scaleLinear(a, divide(fraction(1), b.const) as Fraction);
           default:
             return null;
         }
