@@ -7,14 +7,14 @@ import { lessonById } from '../topics';
 const cards = (el: HTMLElement) => [...el.querySelectorAll('[data-testid="topic-card"]')];
 
 describe('renderGradePicker', () => {
-  test('grade 10 tabs and cards', () => {
+  test('grade 10 tabs and cards (four topics)', () => {
     const el = renderGradePicker(10);
     const tabs = [...el.querySelectorAll('[data-testid="grade-tabs"] a')];
     expect(tabs.map((a) => a.textContent)).toEqual(['Basics', 'Grade 10', 'Grade 11', 'Grade 12']);
     expect(el.querySelectorAll('[aria-current]').length).toBe(1);
     expect(tabs[1].getAttribute('aria-current')).toBe('page');
     expect(tabs[1].getAttribute('href')).toBe('#/grade/10');
-    expect(cards(el).map((c) => c.querySelector('h3')!.textContent)).toEqual(['Linear functions', 'Systems of equations']);
+    expect(cards(el).map((c) => c.querySelector('h3')!.textContent)).toEqual(['Linear functions', 'Systems of equations', 'Multiplying polynomials', 'Factoring polynomials']);
     for (const c of cards(el)) {
       const href = c.querySelector('a')!.getAttribute('href')!;
       expect(lessonById(href.replace('#/lesson/', ''))).toBeDefined();

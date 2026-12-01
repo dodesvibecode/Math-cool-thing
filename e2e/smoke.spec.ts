@@ -43,7 +43,7 @@ test('grade tabs switch the topic cards and work with Back', async ({ page }) =>
   await page.goto('/');
   const tabs = page.getByTestId('grade-tabs');
   await expect(tabs.locator('[aria-current="page"]')).toHaveText('Grade 10');
-  await expect(page.getByTestId('topic-card')).toHaveCount(2);
+  await expect(page.getByTestId('topic-card')).toHaveCount(4);
   await tabs.getByRole('link', { name: 'Grade 11' }).click();
   await expect(page).toHaveURL(/#\/grade\/11$/);
   await expect(page.getByTestId('topic-card')).toContainText('Inequalities');

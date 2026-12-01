@@ -20,7 +20,7 @@ const METHODS: { id: Method; label: string }[] = [
   { id: 'elimination', label: 'Elimination' },
 ];
 
-const EXAMPLES = ['2x + 3 = 11', '3(x - 2) <= 9', '-2x > 6', 'y = 2x + 1; y = -x + 4', '2x + 3y = 6'];
+const EXAMPLES = ['2x + 3 = 11', '3(x - 2) <= 9', '-2x > 6', 'y = 2x + 1; y = -x + 4', '2x + 3y = 6', '(x+2)(x+3)', 'factor x^2+5x+6'];
 
 function stepCard(step: Step, index: number): HTMLElement {
   return h(

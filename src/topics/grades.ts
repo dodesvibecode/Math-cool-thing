@@ -23,8 +23,6 @@ const PLANNED: Record<string, string[]> = {
     'prime factorization',
     'functions and relations',
     'arithmetic sequences',
-    'multiplying polynomials',
-    'factoring polynomials',
     'primary trigonometric ratios',
   ],
   '11': ['quadratic functions and equations', 'rational expressions'],
