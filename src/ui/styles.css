@@ -41,7 +41,7 @@ button.chip { background: var(--card); color: var(--fg); border-color: var(--lin
 .fulcrum { font-size: 1.6rem; font-weight: 700; }
 .log { color: var(--muted); }
 .numberline, .jxgbox { width: 100%; max-width: 100%; }
-.jxgbox { aspect-ratio: 1; max-height: 28rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.jxgbox { border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .numberline .axis { stroke: var(--fg); stroke-width: 2; } .numberline .tick { fill: var(--muted); font-size: 11px; }
 .numberline .ray { stroke: var(--accent); stroke-width: 5; }
 .numberline .dot { stroke: var(--accent); stroke-width: 3; } .numberline .dot.open { fill: var(--bg); } .numberline .dot.closed { fill: var(--accent); }
@@ -50,3 +50,5 @@ button.chip { background: var(--card); color: var(--fg); border-color: var(--lin
 .tile.var { background: var(--accent); color: var(--accent-fg); } .tile.one { background: var(--warn); color: var(--bg); }
 .tile.neg { background: transparent; border: 2px dashed currentColor; color: var(--err); }
 .builds-on { margin-top: 2rem; }
+#jxg-slope { aspect-ratio: 20 / 23; }
+#jxg-two { aspect-ratio: 20 / 27; }

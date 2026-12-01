@@ -9,13 +9,13 @@ export async function mount(el: HTMLElement): Promise<void> {
   el.append(box, label);
 
   const board = JXG.JSXGraph.initBoard('jxg-slope', {
-    boundingbox: [-10, 10, 10, -10],
+    boundingbox: [-10, 10, 10, -13],
     axis: true,
     showCopyright: false,
     showNavigation: false,
   });
-  const m = board.create('slider', [[-9, -7], [-2, -7], [-5, 1, 5]], { name: 'slope m', snapWidth: 0.5 });
-  const b = board.create('slider', [[-9, -8.5], [-2, -8.5], [-8, 0, 8]], { name: 'intercept b', snapWidth: 1 });
+  const m = board.create('slider', [[-9.5, -10.5], [-5.5, -10.5], [-5, 1, 5]], { name: 'slope m', snapWidth: 0.5 });
+  const b = board.create('slider', [[-9.5, -12], [-5.5, -12], [-8, 0, 8]], { name: 'intercept b', snapWidth: 1 });
   board.create('functiongraph', [(x: number) => m.Value() * x + b.Value()], { strokeWidth: 3 });
   const update = () => (label.textContent = lineFromSlopeIntercept(m.Value(), b.Value()));
   board.on('update', update);
