@@ -66,3 +66,10 @@ button.chip { background: var(--card); color: var(--fg); border-color: var(--lin
 #jxg-pp { aspect-ratio: 20 / 23; }
 button.chip[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
 .methods { margin: 0.5rem 0; color: var(--muted); }
+
+.scroll-x { overflow-x: auto; max-width: 100%; }
+table.area-model { border-collapse: collapse; margin: 0.75rem 0; }
+.area-model th, .area-model td { border: 1px solid var(--line); padding: 0.5rem 0.8rem; text-align: center; }
+.area-model th { font-weight: 700; background: var(--card); }
+.area-model td.row0 { background: #dbeafe33; } .area-model td.row1 { background: #fee2e233; }
+.area-model td.row2 { background: #dcfce733; } .area-model td.row3 { background: #fef9c333; }

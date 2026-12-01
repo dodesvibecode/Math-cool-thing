@@ -17,5 +17,9 @@ export async function mountWidget(kind: Lesson['widget'], el: HTMLElement): Prom
       return (await import('./lineForms')).mount(el);
     case 'parallel-perpendicular':
       return (await import('./parallelPerpendicular')).mount(el);
+    case 'area-model':
+      return (await import('./areaModel')).mount(el);
+    case 'factor-practice':
+      return (await import('./factorPractice')).mount(el);
   }
 }
