@@ -2,15 +2,39 @@
 
 A free, open-source website that teaches math and solves problems. Type a problem, get every step explained, and jump to an interactive lesson for any step you're stuck on.
 
-Version 1 covers basic algebra: expressions, linear equations, inequalities, graphing lines, and systems of two equations. It runs entirely in the browser, with no server and no accounts.
+Version 1 covers basic algebra: expressions, linear equations, inequalities, graphing lines, and systems of two equations. It runs entirely in your browser: no account, no server, and it works offline once loaded.
 
-## Run it
+## Try it
+
+**Online:** https://dodesvibecode.github.io/Math-cool-thing/ (once GitHub Pages is switched on for this repo; see below)
+
+**On your own computer:** you need [Node.js](https://nodejs.org) 20.19 or newer (22 is fine).
 
 ```bash
+git clone https://github.com/dodesvibecode/Math-cool-thing.git
+cd Math-cool-thing
 npm install
-npm run dev     # local dev server
-npm test        # unit tests
-npm run build   # production build
+npm start
 ```
 
-Design: `docs/superpowers/specs/`. Plan: `docs/superpowers/plans/`. Licence: MIT.
+Then open the address it prints (usually http://localhost:5173). It also prints a `Network:` address, which you can open on a phone or another computer on the same Wi-Fi, handy in a classroom.
+
+## Put it on the web for everyone
+
+The site is plain static files, so it can be hosted anywhere for free.
+
+- **GitHub Pages (already set up):** in the repo go to *Settings → Pages* and set *Source* to **GitHub Actions**. Every push to `main` then tests, builds and publishes the site automatically. (GitHub Pages needs a public repository, or a paid GitHub plan for a private one.)
+- **Anywhere else** (Netlify, Cloudflare Pages, a school server): run `npm run build` and upload the `dist/` folder. It works from any address or sub-folder.
+
+To check the production build on your own machine: `npm run build && npm run preview`.
+
+## For developers
+
+```bash
+npm test      # unit tests
+npm run e2e   # real-browser tests (first time: npx playwright install chromium)
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to add a step rule or a new topic. The design lives in `docs/superpowers/specs/` and the build plan in `docs/superpowers/plans/`.
+
+Licence: MIT.
