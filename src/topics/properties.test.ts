@@ -101,4 +101,25 @@ describe('randomized: solver agrees with brute-force substitution', () => {
       }
     }
   });
+
+  test('systems: elimination agrees with substitution', () => {
+    const r = rng(11);
+    let solved = 0;
+    for (let i = 0; i < 300; i++) {
+      const [a1, b1, a2, b2] = [0, 1, 2, 3].map(() => int(r, -6, 6));
+      const [c1, c2] = [int(r, -9, 9), int(r, -9, 9)];
+      const text = `${a1}*x+(${b1})*y=${c1}; ${a2}*x+(${b2})*y=${c2}`;
+      const sub = solve(text);
+      const el = solveAny(text, { method: 'elimination' });
+      if ('error' in el) throw new Error(`${text}: ${el.error}`);
+      expect(el.answer, text).toBe(sub.answer);
+      if (el.answer) {
+        solved++;
+        expect(el.verified, text).toBe(true);
+      } else {
+        expect(el.message, text).toBe(sub.message);
+      }
+    }
+    expect(solved).toBeGreaterThan(150);
+  });
 });

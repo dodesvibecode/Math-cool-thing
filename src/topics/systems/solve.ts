@@ -5,11 +5,11 @@ import type { MathNode, Problem, Solution, Step } from '../../core/types';
 import { verifyScope } from '../../core/verify';
 import { coefOf, solveEquation } from '../linear-equations/rules';
 import { describeLine, lineSteps, type Line } from '../lines/line';
-import { standardForm } from '../lines/exact';
+import { checkSystem, fail } from './validate';
+import { solveSystemByElimination } from './elimination';
 
 export const TWO_LINES_LESSON = 'two-lines';
 
-const fail = (message: string): Solution => ({ steps: [], answer: null, verified: false, message });
 const num = (f: Fraction) => Number(parts(f).n) / Number(parts(f).d);
 const text = (f: Fraction) => fractionToString(parts(f).n, parts(f).d);
 
@@ -34,28 +34,15 @@ function substituteY(e: Problem, expr: MathNode, exprText: string): Problem {
   return { ...e, variable: variables.includes('x') ? 'x' : (variables[0] ?? 'x'), variables, sides };
 }
 
-export function solveSystem(p: Problem): Solution {
-  if (p.kind !== 'system' || !p.equations || p.equations.length !== 2) {
-    return fail('A system needs two equations, like y = 2x + 1; y = -x + 4.');
-  }
-  const lineInfo = p.equations.map((e) => describeLine(e));
-  const bad = lineInfo.find((l) => 'error' in l) as { error: string } | undefined;
-  if (bad) return fail(`Each equation needs to be a line in x and y. ${bad.error}`);
-  const eqs = p.equations.map((e) => standardForm(e)!);
-  const [e1, e2] = eqs;
+export type Method = 'substitution' | 'elimination';
 
-  // Same direction? Then the lines never cross, or they are the same line.
-  const det = subtract(multiply(e1.a, e2.b), multiply(e2.a, e1.b)) as Fraction;
-  if (isZero(det)) {
-    const sameLine =
-      isZero(subtract(multiply(e1.a, e2.c), multiply(e2.a, e1.c)) as Fraction) &&
-      isZero(subtract(multiply(e1.b, e2.c), multiply(e2.b, e1.c)) as Fraction);
-    return fail(
-      sameLine
-        ? 'These two equations describe the same line, so there are infinitely many solutions.'
-        : 'These two lines are parallel, so they never cross: there is no solution.',
-    );
-  }
+export function solveSystem(p: Problem, method: Method = 'substitution'): Solution {
+  if (method === 'elimination') return solveSystemByElimination(p);
+  const checked = checkSystem(p);
+  if (!Array.isArray(checked)) return checked;
+  const eqs = checked;
+  const [e1] = eqs;
+  if (!p.equations) return fail('A system needs two equations.');
 
   // Isolate y in whichever equation has a y term (det != 0 guarantees one does).
   const i = isZero(e1.b) ? 1 : 0;
