@@ -22,3 +22,15 @@ export function verifyAnswer(original: Problem, variable: string, value: number)
       return diff >= -TOLERANCE;
   }
 }
+
+/** True when two expressions give the same value at several sample points. */
+export function sameValue(a: import('./types').MathNode, b: import('./types').MathNode, vars: string[]): boolean {
+  const samples = [-3, -1, 0, 1, 2, 5];
+  return samples.every((s, i) => {
+    const scope: Record<string, number> = {};
+    vars.forEach((v, j) => (scope[v] = s + j * (i + 1)));
+    const x = a.evaluate(scope) as number;
+    const y = b.evaluate(scope) as number;
+    return Math.abs(x - y) <= TOLERANCE * Math.max(1, Math.abs(x), Math.abs(y));
+  });
+}

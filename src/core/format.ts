@@ -5,7 +5,8 @@ export function formatNode(node: MathNode): string {
   return node
     .toString()
     .replace(/(\d) ([a-z])/g, '$1$2')
-    .replace(/(\d) \(/g, '$1(');
+    .replace(/(\d) \(/g, '$1(')
+    .replace(/ \/ /g, '/');
 }
 
 export function formatProblem(p: Problem): string {
