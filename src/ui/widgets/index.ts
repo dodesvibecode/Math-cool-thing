@@ -13,5 +13,9 @@ export async function mountWidget(kind: Lesson['widget'], el: HTMLElement): Prom
       return (await import('./slopeSlider')).mount(el);
     case 'two-lines':
       return (await import('./twoLines')).mount(el);
+    case 'line-forms':
+      return (await import('./lineForms')).mount(el);
+    case 'parallel-perpendicular':
+      return (await import('./parallelPerpendicular')).mount(el);
   }
 }

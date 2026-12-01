@@ -4,7 +4,7 @@ export interface Lesson {
   id: string;
   title: string;
   explanation: string;
-  widget: 'balance' | 'number-line' | 'slope-slider' | 'two-lines' | 'expression-tiles';
+  widget: 'balance' | 'number-line' | 'slope-slider' | 'two-lines' | 'expression-tiles' | 'line-forms' | 'parallel-perpendicular';
 }
 
 export type Grade = 'basics' | 10 | 11 | 12;

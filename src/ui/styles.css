@@ -63,3 +63,4 @@ button.chip { background: var(--card); color: var(--fg); border-color: var(--lin
 .topic-card h3, .coming-soon h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
 .bc-content { margin: 0 0 0.5rem; padding-left: 1.2rem; color: var(--muted); }
 .coming-soon { margin-top: 1rem; color: var(--muted); }
+#jxg-pp { aspect-ratio: 20 / 23; }

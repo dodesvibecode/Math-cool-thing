@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { topics, solveAny, lessonById, prerequisites } from './index';
+import { topics, solveAny, lessonById, prerequisites, topicForLesson } from './index';
 import { expressionRules } from './expressions/rules';
 import { equationRules } from './linear-equations/rules';
 import { inequalityRules } from './inequalities/rules';
@@ -77,5 +77,15 @@ describe('solveAny', () => {
     const s = solveAny('x+1=x+2');
     expect('answer' in s && s.answer).toBeNull();
     expect('message' in s && s.message).toContain('no solution');
+  });
+
+  test('new line and system lessons exist', () => {
+    for (const id of ['line-forms', 'parallel-perpendicular', 'elimination']) {
+      expect(lessonById(id), id).toBeDefined();
+    }
+    const all = topics.flatMap((t) => t.lessons.map((l) => l.id));
+    expect(new Set(all).size).toBe(all.length);
+    expect(topicForLesson('elimination')!.id).toBe('systems');
+    expect(prerequisites('systems').map((t) => t.id)).toContain('lines');
   });
 });
