@@ -2,7 +2,8 @@ import { fraction, isZero, subtract, multiply, type Fraction } from 'mathjs';
 import { buildProblem } from '../../core/build';
 import { formatProblem } from '../../core/format';
 import { combineLinear, linearToString, parts, toLinear, type Linear } from '../../core/linear';
-import type { Problem, Step } from '../../core/types';
+import type { Problem, Solution, Step } from '../../core/types';
+import { verifyScope } from '../../core/verify';
 import {
   divideBothSidesRule,
   moveConstantsRule,
@@ -99,4 +100,23 @@ export function lineSteps(p: Problem): Step[] {
   viaRule(moveConstantsRule);
   viaRule(divideBothSidesRule);
   return steps;
+}
+
+const fmt = (n: number) => `${Number(n.toFixed(4))}`;
+
+/** Solves a two-letter equation by treating it as a line: y = mx + b form plus slope and intercepts. */
+export function solveLine(p: Problem): Solution {
+  const d = describeLine(p);
+  if ('error' in d) return { steps: [], answer: null, verified: false, message: d.error };
+  const steps = lineSteps(p);
+  const answer = steps.length > 0 ? steps[steps.length - 1].after : formatProblem(p);
+  const points = [-2, 0, 3].map((x) => ({ x, y: d.vertical ? x + 5 : d.slope! * x + d.yIntercept! }));
+  const verified = d.vertical
+    ? verifyScope(p, { x: d.xIntercept!, y: 5 })
+    : points.every((pt) => verifyScope(p, pt));
+  const message = d.vertical
+    ? `A vertical line. Its slope is undefined and it crosses the x-axis at ${fmt(d.xIntercept!)}.`
+    : `Slope: ${fmt(d.slope!)}, y-intercept: ${fmt(d.yIntercept!)}` +
+      (d.xIntercept === null ? ' (it never crosses the x-axis)' : `, x-intercept: ${fmt(d.xIntercept)}`);
+  return { steps, answer, verified, message };
 }
