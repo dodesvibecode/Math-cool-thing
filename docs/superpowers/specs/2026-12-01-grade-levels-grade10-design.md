@@ -1,7 +1,7 @@
 # Grade Levels (BC) and Grade 10 Linear Functions and Systems Design
 
 Date: 2026-12-01
-Status: Draft, awaiting approval
+Status: Approved by the owner
 Builds on: `2026-12-01-algebra-basics-design.md` (version 1, shipped)
 
 ## Intent and the why
