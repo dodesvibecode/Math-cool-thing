@@ -1,0 +1,17 @@
+import type { Lesson } from '../../core/topic';
+
+/** Widgets load on demand so the graphing library only downloads for the lessons that need it. */
+export async function mountWidget(kind: Lesson['widget'], el: HTMLElement): Promise<void> {
+  switch (kind) {
+    case 'balance':
+      return (await import('./balance')).mount(el);
+    case 'number-line':
+      return (await import('./numberLine')).mount(el);
+    case 'expression-tiles':
+      return (await import('./expressionTiles')).mount(el);
+    case 'slope-slider':
+      return (await import('./slopeSlider')).mount(el);
+    case 'two-lines':
+      return (await import('./twoLines')).mount(el);
+  }
+}
