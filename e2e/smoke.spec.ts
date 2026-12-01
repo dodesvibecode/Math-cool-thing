@@ -11,7 +11,7 @@ test('solves a problem and opens a lesson from a step', async ({ page }) => {
 });
 
 test('every lesson page loads its widget', async ({ page }) => {
-  for (const id of ['expressions-tiles', 'balance-scale', 'number-line', 'slope-slider', 'two-lines']) {
+  for (const id of ['expressions-tiles', 'balance-scale', 'number-line', 'slope-slider', 'two-lines', 'line-forms', 'parallel-perpendicular', 'elimination']) {
     await page.goto(`/#/lesson/${id}`);
     await expect(page.getByTestId('widget')).not.toBeEmpty();
   }
@@ -37,4 +37,44 @@ test('still works offline after the first load', async ({ page, context }) => {
   await page.fill('#problem', '2x+3=11');
   await page.click('#solve');
   await expect(page.getByTestId('answer')).toContainText('x = 4');
+});
+
+test('grade tabs switch the topic cards and work with Back', async ({ page }) => {
+  await page.goto('/');
+  const tabs = page.getByTestId('grade-tabs');
+  await expect(tabs.locator('[aria-current="page"]')).toHaveText('Grade 10');
+  await expect(page.getByTestId('topic-card')).toHaveCount(2);
+  await tabs.getByRole('link', { name: 'Grade 11' }).click();
+  await expect(page).toHaveURL(/#\/grade\/11$/);
+  await expect(page.getByTestId('topic-card')).toContainText('Inequalities');
+  await page.goBack();
+  await expect(tabs.locator('[aria-current="page"]')).toHaveText('Grade 10');
+});
+
+test('a perpendicular line phrase gives every form', async ({ page }) => {
+  await page.goto('/');
+  await page.fill('#problem', 'perpendicular to 3x+2y=6 through (4,3)');
+  await page.click('#solve');
+  await expect(page.getByTestId('answer')).toContainText('y = 2x/3 + 1/3');
+  await expect(page.getByTestId('message')).toContainText('2x - 3y + 1 = 0');
+});
+
+test('elimination can be chosen for a system', async ({ page }) => {
+  await page.goto('/');
+  await page.fill('#problem', 'x+y=5; x-y=1');
+  await page.click('#solve');
+  await page.getByTestId('method-elimination').click();
+  await expect(page.getByText('Add the equations').first()).toBeVisible();
+  await expect(page.getByTestId('answer')).toContainText('x = 3, y = 2');
+});
+
+test('no horizontal scrolling with the grade tabs and a result', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/');
+  await page.fill('#problem', 'x+y=5; x-y=1');
+  await page.click('#solve');
+  await expect(page.getByTestId('answer')).toBeVisible();
+  await expect(page.getByTestId('grade-tabs')).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
 });
