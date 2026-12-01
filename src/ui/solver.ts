@@ -2,7 +2,9 @@ import { formatProblem } from '../core/format';
 import { parseProblem } from '../core/parse';
 import type { Solution, Step } from '../core/types';
 import { solveAny } from '../topics';
+import type { Grade } from '../core/topic';
 import { h, pretty } from './dom';
+import { renderGradePicker } from './grades';
 
 /** The last problem typed, so going to a lesson and back doesn't lose your work. */
 let lastProblem = '';
@@ -50,7 +52,7 @@ function showResult(into: HTMLElement, result: Solution | { error: string }): vo
   }
 }
 
-export function renderSolver(root: HTMLElement): void {
+export function renderSolver(root: HTMLElement, grade: Grade = 10): void {
   const input = h('input', {
     id: 'problem',
     type: 'text',
@@ -109,6 +111,7 @@ export function renderSolver(root: HTMLElement): void {
       preview,
       examples,
       result,
+      renderGradePicker(grade),
     ),
   );
 
