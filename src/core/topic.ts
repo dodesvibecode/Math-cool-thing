@@ -7,9 +7,17 @@ export interface Lesson {
   widget: 'balance' | 'number-line' | 'slope-slider' | 'two-lines' | 'expression-tiles';
 }
 
+export type Grade = 'basics' | 10 | 11 | 12;
+
 export interface Topic {
   id: string;
   title: string;
+  /** BC grade this topic is taught in ('basics' = Mathematics 9 and earlier). */
+  grade: Grade;
+  /** BC course name. */
+  course: string;
+  /** Short phrases from the BC curriculum content this topic covers. */
+  bcContent: string[];
   /** Ids of the topics this one needs first. */
   buildsOn: string[];
   lessons: Lesson[];

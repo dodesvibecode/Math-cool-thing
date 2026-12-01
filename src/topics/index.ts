@@ -12,12 +12,36 @@ import { lineLessons } from './lines/lesson';
 import { solveSystem } from './systems/solve';
 import { systemLessons } from './systems/lesson';
 
+const M9 = 'Mathematics 9';
+const FMP10 = 'Foundations of Mathematics and Pre-calculus 10';
+const PC11 = 'Pre-calculus 11';
+
 export const topics: Topic[] = [
-  { id: 'expressions', title: 'Expressions', buildsOn: [], lessons: expressionLessons, solve: solveExpression },
-  { id: 'linear-equations', title: 'Linear equations', buildsOn: ['expressions'], lessons: equationLessons, solve: solveEquation },
-  { id: 'inequalities', title: 'Inequalities', buildsOn: ['linear-equations'], lessons: inequalityLessons, solve: solveInequality },
-  { id: 'lines', title: 'Graphing lines', buildsOn: ['linear-equations'], lessons: lineLessons, solve: solveLine },
-  { id: 'systems', title: 'Systems of equations', buildsOn: ['lines', 'linear-equations'], lessons: systemLessons, solve: solveSystem },
+  {
+    id: 'expressions', title: 'Expressions', grade: 'basics', course: M9,
+    bcContent: ['operations with polynomials (up to degree 2)', 'distributing and combining like terms'],
+    buildsOn: [], lessons: expressionLessons, solve: solveExpression,
+  },
+  {
+    id: 'linear-equations', title: 'Linear equations', grade: 'basics', course: M9,
+    bcContent: ['linear equations and their solutions', 'solving by keeping both sides balanced'],
+    buildsOn: ['expressions'], lessons: equationLessons, solve: solveEquation,
+  },
+  {
+    id: 'inequalities', title: 'Inequalities', grade: 11, course: PC11,
+    bcContent: ['solving linear inequalities in one variable', 'graphing solutions on a number line'],
+    buildsOn: ['linear-equations'], lessons: inequalityLessons, solve: solveInequality,
+  },
+  {
+    id: 'lines', title: 'Linear functions', grade: 10, course: FMP10,
+    bcContent: ['slope and rate of change', 'graphing and equations of linear relations', 'parallel and perpendicular lines'],
+    buildsOn: ['linear-equations'], lessons: lineLessons, solve: solveLine,
+  },
+  {
+    id: 'systems', title: 'Systems of equations', grade: 10, course: FMP10,
+    bcContent: ['solving systems of linear equations in two variables', 'graphing, substitution and elimination'],
+    buildsOn: ['lines', 'linear-equations'], lessons: systemLessons, solve: solveSystem,
+  },
 ];
 
 export const lessonById = (id: string): Lesson | undefined =>
