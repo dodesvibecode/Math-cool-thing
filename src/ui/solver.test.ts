@@ -84,3 +84,35 @@ describe('coming back from a lesson', () => {
     expect(root.querySelector('[data-testid="answer"]')!.textContent).toContain('x = 4');
   });
 });
+
+describe('method switch', () => {
+  const btn = (m: string) => root.querySelector<HTMLButtonElement>(`[data-testid="method-${m}"]`);
+  test('systems offer both methods, substitution first', () => {
+    solve('x+y=5; x-y=1');
+    expect(btn('substitution')!.getAttribute('aria-pressed')).toBe('true');
+    expect(btn('elimination')!.getAttribute('aria-pressed')).toBe('false');
+  });
+  test('choosing elimination re-solves', () => {
+    solve('x+y=5; x-y=1');
+    btn('elimination')!.click();
+    expect(text()).toContain('Add the equations');
+    expect(root.querySelector('[data-testid="answer"]')!.textContent).toContain('x = 3, y = 2');
+    expect(btn('elimination')!.getAttribute('aria-pressed')).toBe('true');
+  });
+  test('no buttons for equations or lines', () => {
+    solve('2x+3=11');
+    expect(btn('elimination')).toBeNull();
+    solve('y = 2x + 1');
+    expect(btn('elimination')).toBeNull();
+  });
+  test('method survives re-render and is forgotten on request', () => {
+    solve('x+y=5; x-y=1');
+    btn('elimination')!.click();
+    renderSolver(root);
+    expect(btn('elimination')!.getAttribute('aria-pressed')).toBe('true');
+    forgetLastProblem();
+    renderSolver(root);
+    solve('x+y=5; x-y=1');
+    expect(btn('substitution')!.getAttribute('aria-pressed')).toBe('true');
+  });
+});

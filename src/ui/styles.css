@@ -64,3 +64,5 @@ button.chip { background: var(--card); color: var(--fg); border-color: var(--lin
 .bc-content { margin: 0 0 0.5rem; padding-left: 1.2rem; color: var(--muted); }
 .coming-soon { margin-top: 1rem; color: var(--muted); }
 #jxg-pp { aspect-ratio: 20 / 23; }
+button.chip[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+.methods { margin: 0.5rem 0; color: var(--muted); }
