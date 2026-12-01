@@ -5,21 +5,13 @@ import type { MathNode, Problem, Solution, Step } from '../../core/types';
 import { verifyScope } from '../../core/verify';
 import { coefOf, solveEquation } from '../linear-equations/rules';
 import { describeLine, lineSteps, type Line } from '../lines/line';
+import { standardForm } from '../lines/exact';
 
 export const TWO_LINES_LESSON = 'two-lines';
 
 const fail = (message: string): Solution => ({ steps: [], answer: null, verified: false, message });
 const num = (f: Fraction) => Number(parts(f).n) / Number(parts(f).d);
 const text = (f: Fraction) => fractionToString(parts(f).n, parts(f).d);
-
-/** a*x + b*y + c = 0 for an equation in x and y. */
-function standard(e: Problem): { a: Fraction; b: Fraction; c: Fraction } | null {
-  const l = toLinear(e.sides[0]);
-  const r = toLinear(e.sides[1]);
-  if (!l || !r) return null;
-  const t = combineLinear(l, r, subtract);
-  return { a: coefOf(t, 'x'), b: coefOf(t, 'y'), c: t.const };
-}
 
 /** Replaces every y in a problem's sides with `expr`. */
 function substituteY(e: Problem, expr: MathNode, exprText: string): Problem {
@@ -49,7 +41,7 @@ export function solveSystem(p: Problem): Solution {
   const lineInfo = p.equations.map((e) => describeLine(e));
   const bad = lineInfo.find((l) => 'error' in l) as { error: string } | undefined;
   if (bad) return fail(`Each equation needs to be a line in x and y. ${bad.error}`);
-  const eqs = p.equations.map((e) => standard(e)!);
+  const eqs = p.equations.map((e) => standardForm(e)!);
   const [e1, e2] = eqs;
 
   // Same direction? Then the lines never cross, or they are the same line.
