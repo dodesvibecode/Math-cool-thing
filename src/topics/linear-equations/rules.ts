@@ -17,8 +17,8 @@ import { combineLikeTermsRule, distributeRule } from '../expressions/rules';
 
 export const BALANCE_LESSON = 'balance-scale';
 
-const coefOf = (l: Linear, v: string): Fraction => l.coef[v] ?? fraction(0);
-const sidesOf = (p: Problem): [Linear, Linear] | null => {
+export const coefOf = (l: Linear, v: string): Fraction => l.coef[v] ?? fraction(0);
+export const sidesOf = (p: Problem): [Linear, Linear] | null => {
   const l = toLinear(p.sides[0]);
   const r = toLinear(p.sides[1]);
   return l && r ? [l, r] : null;
@@ -27,7 +27,7 @@ const gcd = (a: bigint, b: bigint): bigint => (b === 0n ? (a < 0n ? -a : a) : gc
 const lcm = (a: bigint, b: bigint): bigint => (a / gcd(a, b)) * b;
 const isOne = (f: Fraction) => parts(f).n === 1n && parts(f).d === 1n;
 const constantOnly = (c: Fraction): Linear => ({ coef: {}, const: c });
-const isSolved = (p: Problem, l: Linear, r: Linear) =>
+export const isSolved = (p: Problem, l: Linear, r: Linear) =>
   isOne(coefOf(l, p.variable)) && isZero(l.const) && isZero(coefOf(r, p.variable));
 
 function varTerm(p: Problem, f: Fraction): string {
