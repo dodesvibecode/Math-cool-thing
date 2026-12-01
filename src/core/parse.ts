@@ -12,6 +12,8 @@ function normalize(text: string): string {
     .replace(/×/g, '*')
     .replace(/÷/g, '/')
     .toLowerCase()
+    // math.js reads 0x... as a hex number; here a zero before a letter means zero times that letter.
+    .replace(/(?<![\w.])0(?=[a-z])/g, '0*')
     .trim();
 }
 

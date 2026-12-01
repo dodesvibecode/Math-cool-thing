@@ -4,6 +4,12 @@ import type { Solution, Step } from '../core/types';
 import { solveAny } from '../topics';
 import { h, pretty } from './dom';
 
+/** The last problem typed, so going to a lesson and back doesn't lose your work. */
+let lastProblem = '';
+export const forgetLastProblem = (): void => {
+  lastProblem = '';
+};
+
 const EXAMPLES = ['2x + 3 = 11', '3(x - 2) <= 9', '-2x > 6', 'y = 2x + 1; y = -x + 4', '2x + 3y = 6'];
 
 function stepCard(step: Step, index: number): HTMLElement {
@@ -62,7 +68,10 @@ export function renderSolver(root: HTMLElement): void {
     h('div', { class: 'row' }, input, h('button', { type: 'submit', id: 'solve' }, 'Solve')),
   ) as HTMLFormElement;
 
-  const run = () => showResult(result, solveAny(input.value));
+  const run = () => {
+    lastProblem = input.value;
+    showResult(result, solveAny(input.value));
+  };
 
   input.addEventListener('input', () => {
     const text = input.value.trim();
@@ -102,4 +111,10 @@ export function renderSolver(root: HTMLElement): void {
       result,
     ),
   );
+
+  if (lastProblem) {
+    input.value = lastProblem;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    run();
+  }
 }

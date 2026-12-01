@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, test, expect, beforeEach } from 'vitest';
-import { renderSolver } from './solver';
+import { renderSolver, forgetLastProblem } from './solver';
 import { lessonById } from '../topics';
 
 let root: HTMLElement;
@@ -15,6 +15,7 @@ const steps = () => root.querySelectorAll('[data-testid="step"]');
 const text = () => root.textContent ?? '';
 
 beforeEach(() => {
+  forgetLastProblem();
   document.body.innerHTML = '<div id="app"></div>';
   root = document.getElementById('app')!;
   renderSolver(root);
@@ -71,5 +72,15 @@ describe('solver page', () => {
     input.value = 'x <= 3';
     input.dispatchEvent(new Event('input', { bubbles: true }));
     expect(root.querySelector('#preview')!.textContent).toContain('x ≤ 3');
+  });
+});
+
+describe('coming back from a lesson', () => {
+  test('the problem and its steps are still there when the solver is shown again', () => {
+    solve('2x+3=11');
+    renderSolver(root); // what happens when you press "Back to the solver"
+    expect(root.querySelector<HTMLInputElement>('#problem')!.value).toBe('2x+3=11');
+    expect(steps()).toHaveLength(2);
+    expect(root.querySelector('[data-testid="answer"]')!.textContent).toContain('x = 4');
   });
 });

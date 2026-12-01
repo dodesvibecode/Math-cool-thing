@@ -62,3 +62,15 @@ describe('parseProblem', () => {
     expect(err('1/x=4')).toContain('not supported yet');
   });
 });
+
+describe('parseProblem: a zero in front of a letter', () => {
+  test('0x is zero times x, not a hex number', () => {
+    const p = ok('0x=0');
+    expect(p.kind).toBe('equation');
+    expect(p.variable).toBe('x');
+  });
+  test('10x and 0.5x are unaffected', () => {
+    expect(ok('10x=5').variable).toBe('x');
+    expect(ok('0.5x=2').variable).toBe('x');
+  });
+});
