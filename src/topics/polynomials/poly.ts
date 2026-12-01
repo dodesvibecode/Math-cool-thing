@@ -1,5 +1,7 @@
 import { fraction, add, multiply, isZero, divide, type Fraction } from 'mathjs';
 import { fractionToString, parts } from '../../core/linear';
+import { parse as mathParse } from 'mathjs';
+import { normalize } from '../../core/parse';
 import type { MathNode } from '../../core/types';
 
 export interface Mono {
@@ -130,6 +132,18 @@ export function toPoly(node: MathNode): { poly: Poly; variable: string } | null 
     return { poly: go(node, variable), variable };
   } catch (e) {
     if (e instanceof NotPoly) return null;
+    return null;
+  }
+}
+
+/**
+ * Reads typed text as a math.js node. A letter followed by a bracket means multiply here
+ * (`3x(x-2)`), where math.js would see a function call.
+ */
+export function parsePolyText(text: string): MathNode | null {
+  try {
+    return mathParse(normalize(text).replace(/([a-z])\s*\(/g, '$1*(').replace(/\)\s*([a-z])/g, ')*$1'));
+  } catch {
     return null;
   }
 }
