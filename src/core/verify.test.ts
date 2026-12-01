@@ -26,3 +26,11 @@ describe('verifyAnswer', () => {
     expect(verifyAnswer(p('0.1x+0.2=0.3'), 'x', 1)).toBe(true);
   });
 });
+
+import { verifyScope } from './verify';
+describe('verifyScope', () => {
+  test('checks several variables at once', () => {
+    expect(verifyScope(p('x+y=5'), { x: 2, y: 3 })).toBe(true);
+    expect(verifyScope(p('x+y=5'), { x: 2, y: 4 })).toBe(false);
+  });
+});
