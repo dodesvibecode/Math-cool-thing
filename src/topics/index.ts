@@ -8,6 +8,8 @@ import { equationLessons } from './linear-equations/lesson';
 import { solveInequality } from './inequalities/rules';
 import { inequalityLessons } from './inequalities/lesson';
 import { solveLine } from './lines/line';
+import { parseLinePhrase } from './lines/phrases';
+import { solveLinePhrase } from './lines/phraseSolve';
 import { lineLessons } from './lines/lesson';
 import { solveSystem } from './systems/solve';
 import { systemLessons } from './systems/lesson';
@@ -77,6 +79,8 @@ function topicFor(p: Problem): Topic {
 
 /** Reads what was typed and solves it with the right topic. */
 export function solveAny(text: string): Solution | { error: string } {
+  const phrase = parseLinePhrase(text);
+  if (phrase) return 'error' in phrase ? phrase : solveLinePhrase(phrase);
   const p = parseProblem(text);
   if ('error' in p) return p;
   return topicFor(p).solve(p);

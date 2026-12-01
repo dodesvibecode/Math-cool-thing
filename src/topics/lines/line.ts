@@ -4,6 +4,7 @@ import { formatProblem } from '../../core/format';
 import { combineLinear, linearToString, parts, toLinear, type Linear } from '../../core/linear';
 import type { Problem, Solution, Step } from '../../core/types';
 import { verifyScope } from '../../core/verify';
+import { formsOf, lineFromProblem } from './exact';
 import {
   divideBothSidesRule,
   moveConstantsRule,
@@ -118,5 +119,10 @@ export function solveLine(p: Problem): Solution {
     ? `A vertical line. Its slope is undefined and it crosses the x-axis at ${fmt(d.xIntercept!)}.`
     : `Slope: ${fmt(d.slope!)}, y-intercept: ${fmt(d.yIntercept!)}` +
       (d.xIntercept === null ? ' (it never crosses the x-axis)' : `, x-intercept: ${fmt(d.xIntercept)}`);
-  return { steps, answer, verified, message };
+  const exact = lineFromProblem(p);
+  const forms = 'error' in exact ? null : formsOf(exact);
+  const extra = forms
+    ? `${forms.pointSlope ? ` Point-slope form: ${forms.pointSlope}.` : ''} General form: ${forms.general}.`
+    : '';
+  return { steps, answer, verified, message: message + extra };
 }
