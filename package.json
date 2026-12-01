@@ -5,8 +5,10 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "start": "vite --host",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
     "test": "vitest run",
     "e2e": "playwright test --trace off"
   },
@@ -21,5 +23,8 @@
   "dependencies": {
     "jsxgraph": "^1.14.3",
     "mathjs": "^15.3.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }
