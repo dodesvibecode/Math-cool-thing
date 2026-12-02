@@ -4,7 +4,7 @@ import type { MathNode, Problem, Relation } from './types';
 const NOT_SUPPORTED =
   'That kind of problem is not supported yet. For now I can work with straight-line (linear) algebra only.';
 
-function normalize(text: string): string {
+export function normalize(text: string): string {
   return text
     .replace(/[−–—]/g, '-')
     .replace(/≤/g, '<=')

@@ -2,15 +2,25 @@ import { formatProblem } from '../core/format';
 import { parseProblem } from '../core/parse';
 import type { Solution, Step } from '../core/types';
 import { solveAny } from '../topics';
+import type { Method } from '../topics/systems/solve';
+import type { Grade } from '../core/topic';
 import { h, pretty } from './dom';
+import { renderGradePicker } from './grades';
 
 /** The last problem typed, so going to a lesson and back doesn't lose your work. */
 let lastProblem = '';
+let method: Method = 'substitution';
 export const forgetLastProblem = (): void => {
   lastProblem = '';
+  method = 'substitution';
 };
 
-const EXAMPLES = ['2x + 3 = 11', '3(x - 2) <= 9', '-2x > 6', 'y = 2x + 1; y = -x + 4', '2x + 3y = 6'];
+const METHODS: { id: Method; label: string }[] = [
+  { id: 'substitution', label: 'Substitution' },
+  { id: 'elimination', label: 'Elimination' },
+];
+
+const EXAMPLES = ['2x + 3 = 11', '3(x - 2) <= 9', '-2x > 6', 'y = 2x + 1; y = -x + 4', '2x + 3y = 6', '(x+2)(x+3)', 'factor x^2+5x+6'];
 
 function stepCard(step: Step, index: number): HTMLElement {
   return h(
@@ -50,7 +60,7 @@ function showResult(into: HTMLElement, result: Solution | { error: string }): vo
   }
 }
 
-export function renderSolver(root: HTMLElement): void {
+export function renderSolver(root: HTMLElement, grade: Grade = 10): void {
   const input = h('input', {
     id: 'problem',
     type: 'text',
@@ -70,7 +80,25 @@ export function renderSolver(root: HTMLElement): void {
 
   const run = () => {
     lastProblem = input.value;
-    showResult(result, solveAny(input.value));
+    showResult(result, solveAny(input.value, { method }));
+    const parsed = parseProblem(input.value.trim());
+    if (!('error' in parsed) && parsed.kind === 'system') {
+      result.prepend(
+        h(
+          'div',
+          { class: 'methods', role: 'group', 'aria-label': 'Method' },
+          'Method: ',
+          ...METHODS.map((m) => {
+            const b = h('button', { type: 'button', class: 'chip', 'data-testid': `method-${m.id}`, 'aria-pressed': String(m.id === method) }, m.label);
+            b.addEventListener('click', () => {
+              method = m.id;
+              run();
+            });
+            return b;
+          }),
+        ),
+      );
+    }
   };
 
   input.addEventListener('input', () => {
@@ -109,6 +137,7 @@ export function renderSolver(root: HTMLElement): void {
       preview,
       examples,
       result,
+      renderGradePicker(grade),
     ),
   );
 

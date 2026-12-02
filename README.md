@@ -2,7 +2,7 @@
 
 A free, open-source website that teaches math and solves problems. Type a problem, get every step explained, and jump to an interactive lesson for any step you're stuck on.
 
-Version 1 covers basic algebra: expressions, linear equations, inequalities, graphing lines, and systems of two equations. It runs entirely in your browser: no account, no server, and it works offline once loaded.
+It follows the [British Columbia mathematics curriculum](https://curriculum.gov.bc.ca/curriculum/mathematics). Pick a grade (Basics, 10, 11, 12) under the solver to see what is covered. So far: Basics (expressions, linear equations), Grade 10 (linear functions, systems of equations by substitution or elimination, multiplying and factoring polynomials) and Grade 11 inequalities. It runs entirely in your browser: no account, no server, and it works offline once loaded.
 
 ## Try it
 
@@ -18,6 +18,15 @@ npm start
 ```
 
 Then open the address it prints (usually http://localhost:5173). It also prints a `Network:` address, which you can open on a phone or another computer on the same Wi-Fi, handy in a classroom.
+
+## What you can type
+
+- `2x + 3 = 11`, `3(x - 2) <= 9`, `2x + 3x`: equations, inequalities and expressions
+- `y = 2x + 1; y = -x + 4`: a system (choose substitution or elimination)
+- `line through (1,2) and (3,8)`: the line through two points
+- `parallel to y = 2x + 1 through (4,3)` or `perpendicular to 3x+2y=6 through (4,3)`
+- `(x+2)(x+3)` expands step by step; `factor x^2+5x+6` factors (common factors, trinomials, differences of squares)
+- Any line equation shows its slope-intercept, point-slope and general forms.
 
 ## Put it on the web for everyone
 

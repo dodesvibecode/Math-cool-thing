@@ -8,16 +8,59 @@ import { equationLessons } from './linear-equations/lesson';
 import { solveInequality } from './inequalities/rules';
 import { inequalityLessons } from './inequalities/lesson';
 import { solveLine } from './lines/line';
+import { parseLinePhrase } from './lines/phrases';
+import { solveLinePhrase } from './lines/phraseSolve';
 import { lineLessons } from './lines/lesson';
-import { solveSystem } from './systems/solve';
+import { solveSystem, type Method } from './systems/solve';
+import { formatNode } from '../core/format';
+import { solveExpansion } from './polynomials/expand';
+import { solveFactoring } from './polynomials/factor';
+import { factoringLessons, multiplyingLessons } from './polynomials/lesson';
+import { parsePolyRequest } from './polynomials/polyRequest';
 import { systemLessons } from './systems/lesson';
 
+const M9 = 'Mathematics 9';
+const FMP10 = 'Foundations of Mathematics and Pre-calculus 10';
+const PC11 = 'Pre-calculus 11';
+
 export const topics: Topic[] = [
-  { id: 'expressions', title: 'Expressions', buildsOn: [], lessons: expressionLessons, solve: solveExpression },
-  { id: 'linear-equations', title: 'Linear equations', buildsOn: ['expressions'], lessons: equationLessons, solve: solveEquation },
-  { id: 'inequalities', title: 'Inequalities', buildsOn: ['linear-equations'], lessons: inequalityLessons, solve: solveInequality },
-  { id: 'lines', title: 'Graphing lines', buildsOn: ['linear-equations'], lessons: lineLessons, solve: solveLine },
-  { id: 'systems', title: 'Systems of equations', buildsOn: ['lines', 'linear-equations'], lessons: systemLessons, solve: solveSystem },
+  {
+    id: 'expressions', title: 'Expressions', grade: 'basics', course: M9,
+    bcContent: ['operations with polynomials (up to degree 2)', 'distributing and combining like terms'],
+    buildsOn: [], lessons: expressionLessons, solve: solveExpression,
+  },
+  {
+    id: 'linear-equations', title: 'Linear equations', grade: 'basics', course: M9,
+    bcContent: ['linear equations and their solutions', 'solving by keeping both sides balanced'],
+    buildsOn: ['expressions'], lessons: equationLessons, solve: solveEquation,
+  },
+  {
+    id: 'inequalities', title: 'Inequalities', grade: 11, course: PC11,
+    bcContent: ['solving linear inequalities in one variable', 'graphing solutions on a number line'],
+    buildsOn: ['linear-equations'], lessons: inequalityLessons, solve: solveInequality,
+  },
+  {
+    id: 'lines', title: 'Linear functions', grade: 10, course: FMP10,
+    bcContent: ['slope and rate of change', 'graphing and equations of linear relations', 'parallel and perpendicular lines'],
+    buildsOn: ['linear-equations'], lessons: lineLessons, solve: solveLine,
+  },
+  {
+    id: 'systems', title: 'Systems of equations', grade: 10, course: FMP10,
+    bcContent: ['solving systems of linear equations in two variables', 'graphing, substitution and elimination'],
+    buildsOn: ['lines', 'linear-equations'], lessons: systemLessons, solve: solveSystem,
+  },
+  {
+    id: 'multiplying-polynomials', title: 'Multiplying polynomials', grade: 10, course: FMP10,
+    bcContent: ['multiplying polynomials', 'expanding products of binomials'],
+    buildsOn: ['expressions'], lessons: multiplyingLessons,
+    solve: (p) => solveExpansion(p.sides[0], formatNode(p.sides[0])),
+  },
+  {
+    id: 'factoring-polynomials', title: 'Factoring polynomials', grade: 10, course: FMP10,
+    bcContent: ['factoring polynomials', 'common factors, trinomials and differences of squares'],
+    buildsOn: ['multiplying-polynomials'], lessons: factoringLessons,
+    solve: (p) => solveFactoring(p.sides[0], formatNode(p.sides[0])),
+  },
 ];
 
 export const lessonById = (id: string): Lesson | undefined =>
@@ -52,8 +95,16 @@ function topicFor(p: Problem): Topic {
 }
 
 /** Reads what was typed and solves it with the right topic. */
-export function solveAny(text: string): Solution | { error: string } {
+export function solveAny(text: string, options: { method?: Method } = {}): Solution | { error: string } {
+  const poly = parsePolyRequest(text);
+  if (poly) {
+    if ('error' in poly) return poly;
+    return poly.kind === 'factor' ? solveFactoring(poly.node, poly.text) : solveExpansion(poly.node, poly.text);
+  }
+  const phrase = parseLinePhrase(text);
+  if (phrase) return 'error' in phrase ? phrase : solveLinePhrase(phrase);
   const p = parseProblem(text);
   if ('error' in p) return p;
+  if (p.kind === 'system') return solveSystem(p, options.method);
   return topicFor(p).solve(p);
 }
