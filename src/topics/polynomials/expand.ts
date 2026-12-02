@@ -155,13 +155,19 @@ export function solveExpansion(node: MathNode, text: string): Solution {
 
   const total = canonical(items.flatMap((it) => ('raw' in it ? it.raw : [])));
   const answer = polyToString(total, v);
-  if (now !== answer) {
+  const typedAsIs = steps.length === 0 && text.replace(/\s/g, '') === answer.replace(/\s/g, '');
+  if (now !== answer || (steps.length === 0 && !typedAsIs)) {
     const count = items.reduce((k, it) => k + ('raw' in it ? it.raw.length : 1), 0);
+    const onlyWording = now === answer;
     now = answer;
     push(
       'combine-like-terms',
       'Combine like terms',
-      count === total.length ? 'Write the terms in order, highest power first' : 'Add the like terms together',
+      onlyWording
+        ? 'Multiply out the powers and numbers to simplify'
+        : count === total.length
+          ? 'Write the terms in order, highest power first'
+          : 'Add the like terms together',
       COMBINE_LESSON,
     );
   }

@@ -41,6 +41,14 @@ describe('solveExpansion', () => {
       for (const st of S(t).steps) expect(['multiplying-polynomials', 'expressions-tiles']).toContain(st.lessonId);
     }
   });
+  test('simplifying what was typed is a step, not "already simple"', () => {
+    for (const [t, out] of [['3x^2*2x', '6x^3'], ['(2x)^3', '8x^3'], ['x^2 x', 'x^3']]) {
+      const s = S(t);
+      expect(s.answer).toBe(out);
+      expect(s.steps.length).toBe(1);
+      expect(s.message).toBeUndefined();
+    }
+  });
   test('already simple', () => {
     const s = S('x^2');
     expect(s.steps).toEqual([]);
