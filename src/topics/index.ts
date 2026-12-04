@@ -19,6 +19,8 @@ import { factoringLessons, multiplyingLessons } from './polynomials/lesson';
 import { parsePolyRequest } from './polynomials/polyRequest';
 import type { PhraseHandler } from '../core/phrase';
 import { trySolveNumbers } from './numbers/primes';
+import { trySolveExponents } from './exponents/laws';
+import { exponentLessons } from './exponents/lesson';
 import { primeLessons } from './numbers/lesson';
 import { systemLessons } from './systems/lesson';
 
@@ -73,6 +75,12 @@ export const topics: Topic[] = [
     buildsOn: [], lessons: primeLessons,
     solve: typedOnly('Try: prime factorization of 360, gcf of 12 and 18, or lcm of 12 and 18.'),
   },
+  {
+    id: 'powers', title: 'Powers and exponent laws', grade: 10, course: FMP10,
+    bcContent: ['powers with integral exponents', 'exponent laws, zero and negative exponents'],
+    buildsOn: ['expressions'], lessons: exponentLessons,
+    solve: typedOnly('Try: x^3 * x^4, (2x)^3, x^5 / x^2 or 2^-3.'),
+  },
 ];
 
 export const lessonById = (id: string): Lesson | undefined =>
@@ -107,7 +115,7 @@ function topicFor(p: Problem): Topic {
 }
 
 /** Phrase handlers, tried in order. The first one that recognises the text answers. */
-const handlers: PhraseHandler[] = [trySolveNumbers];
+const handlers: PhraseHandler[] = [trySolveNumbers, trySolveExponents];
 
 /** Reads what was typed and solves it with the right topic. */
 export function solveAny(text: string, options: { method?: Method } = {}): Solution | { error: string } {

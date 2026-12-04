@@ -7,7 +7,7 @@ const ids = (g: Parameters<typeof topicsForGrade>[0]) => topicsForGrade(g).map((
 describe('grades', () => {
   it('tags topics by grade', () => {
     expect(ids('basics')).toEqual(['expressions', 'linear-equations']);
-    expect(ids(10)).toEqual(['lines', 'systems', 'multiplying-polynomials', 'factoring-polynomials', 'prime-factorization']);
+    expect(ids(10)).toEqual(['lines', 'systems', 'multiplying-polynomials', 'factoring-polynomials', 'prime-factorization', 'powers']);
     expect(ids(11)).toEqual(['inequalities']);
     expect(ids(12)).toEqual([]);
   });
