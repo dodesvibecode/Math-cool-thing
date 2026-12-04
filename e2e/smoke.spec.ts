@@ -11,7 +11,7 @@ test('solves a problem and opens a lesson from a step', async ({ page }) => {
 });
 
 test('every lesson page loads its widget', async ({ page }) => {
-  for (const id of ['expressions-tiles', 'balance-scale', 'number-line', 'slope-slider', 'two-lines', 'line-forms', 'parallel-perpendicular', 'elimination', 'multiplying-polynomials', 'factor-common', 'factor-trinomials', 'difference-of-squares']) {
+  for (const id of ['expressions-tiles', 'balance-scale', 'number-line', 'slope-slider', 'two-lines', 'line-forms', 'parallel-perpendicular', 'elimination', 'multiplying-polynomials', 'factor-common', 'factor-trinomials', 'difference-of-squares', 'prime-factorization', 'exponent-laws', 'zero-negative-exponents', 'functions-relations', 'function-notation', 'arithmetic-sequences', 'right-triangle-ratios', 'solve-right-triangles']) {
     await page.goto(`/#/lesson/${id}`);
     await expect(page.getByTestId('widget')).not.toBeEmpty();
     if (id === 'two-lines') await expect(page.locator('#jxg-two svg').first()).toBeVisible();
@@ -43,7 +43,7 @@ test('grade tabs switch the topic cards and work with Back', async ({ page }) =>
   await page.goto('/');
   const tabs = page.getByTestId('grade-tabs');
   await expect(tabs.locator('[aria-current="page"]')).toHaveText('Grade 10');
-  await expect(page.getByTestId('topic-card')).toHaveCount(4);
+  await expect(page.getByTestId('topic-card')).toHaveCount(9);
   await tabs.getByRole('link', { name: 'Grade 11' }).click();
   await expect(page).toHaveURL(/#\/grade\/11$/);
   await expect(page.getByTestId('grade-tabs').locator('[aria-current="page"]')).toHaveText('Grade 11');
@@ -91,7 +91,18 @@ test('multiplying and factoring polynomials', async ({ page }) => {
   await page.click('#solve');
   await expect(page.getByTestId('answer')).toContainText('(x + 3)(2x + 1)');
   const names = await page.getByTestId('grade-tabs').locator('xpath=..').getByTestId('topic-card').locator('h3').allTextContents();
-  expect(names).toEqual(['Linear functions', 'Systems of equations', 'Multiplying polynomials', 'Factoring polynomials']);
+  expect(names).toEqual(['Linear functions', 'Systems of equations', 'Multiplying polynomials', 'Factoring polynomials', 'Prime factors, GCF and LCM', 'Powers and exponent laws', 'Functions and relations', 'Arithmetic sequences', 'Primary trigonometric ratios']);
+  for (const [problem, answer] of [
+    ['gcf of 12 and 18', '6'],
+    ['(2x^2)^3', '8x^6'],
+    ['f(x) = 2x + 3; f(4)', 'f(4) = 11'],
+    ['arithmetic sequence 3, 7, 11, 15; term 20', 't_20 = 79'],
+    ['right triangle opposite 3 adjacent 4', 'hypotenuse 5'],
+  ]) {
+    await page.fill('#problem', problem);
+    await page.click('#solve');
+    await expect(page.getByTestId('answer')).toContainText(answer);
+  }
 });
 
 test('no horizontal scrolling with a factoring result at phone width', async ({ page }) => {
@@ -107,4 +118,14 @@ test('no horizontal scrolling with a factoring result at phone width', async ({ 
 test('the area model lesson shows a table', async ({ page }) => {
   await page.goto('/#/lesson/multiplying-polynomials');
   await expect(page.locator('table.area-model td.cell')).toHaveCount(4);
+});
+
+test('the triangle lesson updates its ratios', async ({ page }) => {
+  await page.goto('/#/lesson/right-triangle-ratios');
+  await expect(page.getByTestId('widget')).toContainText('sin 30°');
+  await page.locator('#tri-angle').fill('45');
+  await expect(page.getByTestId('widget')).toContainText('sin 45°');
+  await page.setViewportSize({ width: 360, height: 740 });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
 });

@@ -21,7 +21,7 @@ const METHODS: { id: Method; label: string }[] = [
   { id: 'elimination', label: 'Elimination' },
 ];
 
-const EXAMPLES = ['2x + 3 = 11', '3(x - 2) <= 9', '-2x > 6', 'y = 2x + 1; y = -x + 4', '2x + 3y = 6', '(x+2)(x+3)', 'factor x^2+5x+6'];
+const EXAMPLES = ['2x + 3 = 11', '3(x - 2) <= 9', '-2x > 6', 'y = 2x + 1; y = -x + 4', '2x + 3y = 6', '(x+2)(x+3)', 'factor x^2+5x+6', 'gcf of 12 and 18', 'x^3 * x^4', 'f(x) = 2x + 3; f(4)', 'arithmetic sequence 3, 7, 11, 15', 'right triangle opposite 3 adjacent 4'];
 
 function stepCard(step: Step, index: number): HTMLElement {
   return h(
@@ -148,6 +148,11 @@ export function renderSolver(root: HTMLElement, grade: Grade = 10): void {
       h('li', {}, 'Simplify or expand: 2x + 3x, (x+2)(x+3)'),
       h('li', {}, 'Factor: factor x^2 + 5x + 6'),
       h('li', {}, 'Two equations (a system), separated by a semicolon: y = 2x + 1; y = -x + 4'),
+      h('li', {}, 'Numbers: prime factors of 360, gcf of 12 and 18, lcm of 4 and 6'),
+      h('li', {}, 'Powers: x^3 * x^4, (2x^2)^3, x^5 / x^2, 2^-3'),
+      h('li', {}, 'Functions: f(x) = 2x + 3; f(4), or a relation like {(1,2),(2,3)}'),
+      h('li', {}, 'Sequences: arithmetic sequence 3, 7, 11, 15; term 20'),
+      h('li', {}, 'Right triangles: right triangle opposite 3 adjacent 4, or sin 30'),
       h('li', {}, 'A line: y = 2x + 1, line through (1,2) and (3,8), parallel to y = 2x + 1 through (4,3)'),
     ),
   );

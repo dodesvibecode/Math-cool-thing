@@ -2,7 +2,7 @@ import { parse } from 'mathjs';
 import type { MathNode, Problem, Relation } from './types';
 
 const NOT_SUPPORTED =
-  'That kind of problem is not supported yet. For now I can work with straight-line (linear) algebra only.';
+  'That kind of problem is not supported yet. I can handle linear algebra, simple polynomials, powers, functions, sequences and right triangles. Open "What can I type?" for examples.';
 
 export function normalize(text: string): string {
   return text

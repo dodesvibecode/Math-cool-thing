@@ -26,6 +26,13 @@ for (const scheme of ['light', 'dark'] as const) {
       await expect(page.getByTestId('widget')).not.toBeEmpty();
       expect(await scan(page)).toEqual([]);
     });
+    test('the triangle and try-it lessons have no accessibility violations', async ({ page }) => {
+      for (const id of ['right-triangle-ratios', 'solve-right-triangles', 'arithmetic-sequences']) {
+        await page.goto(`/#/lesson/${id}`);
+        await expect(page.getByTestId('widget')).not.toBeEmpty();
+        expect(await scan(page), id).toEqual([]);
+      }
+    });
     test('an error message has no accessibility violations', async ({ page }) => {
       await page.goto('/#/grade/12');
       await page.fill('#problem', 'x^2=');
