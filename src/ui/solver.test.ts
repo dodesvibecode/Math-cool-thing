@@ -116,3 +116,37 @@ describe('method switch', () => {
     expect(btn('substitution')!.getAttribute('aria-pressed')).toBe('true');
   });
 });
+
+describe('accessibility', () => {
+  test('the input is described by a hint that exists', () => {
+    const input = root.querySelector('#problem')!;
+    const hint = root.querySelector(`#${input.getAttribute('aria-describedby')}`);
+    expect(hint?.textContent).toContain('x^2');
+  });
+  test('the page sets a title per grade', () => {
+    renderSolver(root, 11);
+    expect(document.title).toBe('Grade 11 · Math Cool Thing');
+  });
+  test('solving moves focus to the solution', () => {
+    solve('2x+3=11');
+    expect(document.activeElement).toBe(root.querySelector('#result'));
+    expect(root.querySelector('#result')!.getAttribute('aria-label')).toBe('Solution');
+  });
+  test('switching method keeps focus on the method button', () => {
+    solve('x+y=5; x-y=1');
+    root.querySelector<HTMLButtonElement>('[data-testid="method-elimination"]')!.click();
+    expect(document.activeElement).toBe(root.querySelector('[data-testid="method-elimination"]'));
+  });
+  test('examples are a labelled group and "Learn this" links say which step', () => {
+    expect(root.querySelector('[role="group"][aria-label="Examples"]')).not.toBeNull();
+    solve('2x+3=11');
+    const link = root.querySelector('[data-testid="step"] a')!;
+    expect(link.textContent).toMatch(/^Learn this/);
+    expect(link.textContent!.length).toBeGreaterThan('Learn this'.length);
+  });
+  test('there is a help section listing what can be typed', () => {
+    const d = root.querySelector('details')!;
+    expect(d.querySelector('summary')!.textContent).toContain('What can I type');
+    expect(d.textContent).toContain('factor');
+  });
+});

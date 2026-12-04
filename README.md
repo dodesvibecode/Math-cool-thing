@@ -41,7 +41,7 @@ To check the production build on your own machine: `npm run build && npm run pre
 
 ```bash
 npm test      # unit tests
-npm run e2e   # real-browser tests (first time: npx playwright install chromium)
+npm run e2e   # real-browser tests, including automated accessibility checks (first time: npx playwright install chromium)
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to add a step rule or a new topic. The design lives in `docs/superpowers/specs/` and the build plan in `docs/superpowers/plans/`.

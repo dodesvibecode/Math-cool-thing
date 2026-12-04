@@ -26,6 +26,14 @@ describe('renderGradePicker', () => {
     expect(cards(el).length).toBe(0);
     expect(el.querySelectorAll('[data-testid="coming-soon"] li').length).toBeGreaterThan(0);
   });
+  test('an empty grade explains itself', () => {
+    const el = renderGradePicker(12);
+    expect(el.querySelector('[data-testid="empty-grade"]')!.textContent).toContain('Grade 12');
+  });
+  test('start-learning links name their topic', () => {
+    const el = renderGradePicker(10);
+    expect(el.querySelector('[data-testid="topic-card"] a')!.textContent).toContain('Linear functions');
+  });
   test('basics has two cards', () => {
     expect(cards(renderGradePicker('basics')).length).toBe(2);
   });

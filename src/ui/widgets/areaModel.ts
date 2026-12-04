@@ -34,7 +34,7 @@ export function mount(el: HTMLElement): void {
     const A = read(a.input.value)!;
     const B = read(b.input.value)!;
     const v = A.variable;
-    const head = h('tr', {}, h('th', {}), ...B.poly.map((m) => h('th', {}, polyToString([m], v))));
+    const head = h('tr', {}, h('td', {}, h('span', { class: 'sr-only' }, 'times')), ...B.poly.map((m) => h('th', {}, polyToString([m], v))));
     const rows = r.cells.map((row, i) =>
       h('tr', {}, h('th', {}, polyToString([A.poly[i]], v)), ...row.map((c) => h('td', { class: `cell row${i % 4}` }, c))),
     );
