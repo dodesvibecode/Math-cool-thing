@@ -23,6 +23,8 @@ import { trySolveExponents } from './exponents/laws';
 import { exponentLessons } from './exponents/lesson';
 import { trySolveFunctions } from './functions/functions';
 import { functionLessons } from './functions/lesson';
+import { trySolveSequences } from './sequences/arithmetic';
+import { sequenceLessons } from './sequences/lesson';
 import { primeLessons } from './numbers/lesson';
 import { systemLessons } from './systems/lesson';
 
@@ -89,6 +91,12 @@ export const topics: Topic[] = [
     buildsOn: ['linear-equations'], lessons: functionLessons,
     solve: typedOnly('Try: f(x) = 2x + 3; f(4), or {(1,2),(2,3),(3,5)} to test a relation.'),
   },
+  {
+    id: 'arithmetic-sequences', title: 'Arithmetic sequences', grade: 10, course: FMP10,
+    bcContent: ['arithmetic sequences: common difference and general term', 'sums of arithmetic series'],
+    buildsOn: ['linear-equations'], lessons: sequenceLessons,
+    solve: typedOnly('Try: arithmetic sequence 3, 7, 11, 15; term 20.'),
+  },
 ];
 
 export const lessonById = (id: string): Lesson | undefined =>
@@ -123,7 +131,7 @@ function topicFor(p: Problem): Topic {
 }
 
 /** Phrase handlers, tried in order. The first one that recognises the text answers. */
-const handlers: PhraseHandler[] = [trySolveNumbers, trySolveFunctions, trySolveExponents];
+const handlers: PhraseHandler[] = [trySolveNumbers, trySolveFunctions, trySolveExponents, trySolveSequences];
 
 /** Reads what was typed and solves it with the right topic. */
 export function solveAny(text: string, options: { method?: Method } = {}): Solution | { error: string } {
