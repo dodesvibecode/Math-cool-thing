@@ -38,5 +38,5 @@ export async function renderLesson(root: HTMLElement, lessonId: string): Promise
         ),
     ),
   );
-  await mountWidget(lesson.widget, widget);
+  await mountWidget(lesson.widget, widget, lesson);
 }

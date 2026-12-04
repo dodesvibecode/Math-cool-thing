@@ -20,7 +20,6 @@ const PLANNED: Record<string, string[]> = {
   basics: ['polynomials (up to degree 2)', 'exponents'],
   '10': [
     'powers and exponent laws',
-    'prime factorization',
     'functions and relations',
     'arithmetic sequences',
     'primary trigonometric ratios',
