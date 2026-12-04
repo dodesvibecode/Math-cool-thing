@@ -25,6 +25,8 @@ import { trySolveFunctions } from './functions/functions';
 import { functionLessons } from './functions/lesson';
 import { trySolveSequences } from './sequences/arithmetic';
 import { sequenceLessons } from './sequences/lesson';
+import { trySolveTrig } from './trig/trig';
+import { trigLessons } from './trig/lesson';
 import { primeLessons } from './numbers/lesson';
 import { systemLessons } from './systems/lesson';
 
@@ -97,6 +99,12 @@ export const topics: Topic[] = [
     buildsOn: ['linear-equations'], lessons: sequenceLessons,
     solve: typedOnly('Try: arithmetic sequence 3, 7, 11, 15; term 20.'),
   },
+  {
+    id: 'trig-ratios', title: 'Primary trigonometric ratios', grade: 10, course: FMP10,
+    bcContent: ['sine, cosine and tangent in right triangles', 'solving right triangles'],
+    buildsOn: ['linear-equations'], lessons: trigLessons,
+    solve: typedOnly('Try: right triangle opposite 3 adjacent 4, or sin 30.'),
+  },
 ];
 
 export const lessonById = (id: string): Lesson | undefined =>
@@ -131,7 +139,7 @@ function topicFor(p: Problem): Topic {
 }
 
 /** Phrase handlers, tried in order. The first one that recognises the text answers. */
-const handlers: PhraseHandler[] = [trySolveNumbers, trySolveFunctions, trySolveExponents, trySolveSequences];
+const handlers: PhraseHandler[] = [trySolveNumbers, trySolveFunctions, trySolveExponents, trySolveSequences, trySolveTrig];
 
 /** Reads what was typed and solves it with the right topic. */
 export function solveAny(text: string, options: { method?: Method } = {}): Solution | { error: string } {
