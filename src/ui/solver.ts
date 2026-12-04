@@ -152,12 +152,12 @@ export function renderSolver(root: HTMLElement, grade: Grade = 10): void {
     ),
   );
 
-  document.title = `${gradeLabel(grade)} · Math Cool Thing`;
+  document.title = `${gradeLabel(grade)} · Math Problem Solver`;
   root.replaceChildren(
     h(
       'main',
       { class: 'page' },
-      h('h1', { tabindex: '-1' }, 'Math Cool Thing'),
+      h('h1', { tabindex: '-1' }, 'Math Problem Solver'),
       h('p', { class: 'lead' }, 'Type a math problem. You get every step explained, and a short lesson for any step you want to understand.'),
       form,
       preview,

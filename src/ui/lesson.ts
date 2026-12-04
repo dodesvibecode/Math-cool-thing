@@ -5,14 +5,14 @@ import { mountWidget } from './widgets';
 export async function renderLesson(root: HTMLElement, lessonId: string): Promise<void> {
   const lesson = lessonById(lessonId);
   if (!lesson) {
-    document.title = 'Lesson not found · Math Cool Thing';
+    document.title = 'Lesson not found · Math Problem Solver';
     root.replaceChildren(
       h('main', { class: 'page' }, h('h1', { tabindex: '-1' }, 'Lesson not found'), h('a', { href: '#/' }, 'Back to the solver')),
     );
     return;
   }
   const topic = topicForLesson(lessonId)!;
-  document.title = `${lesson.title} · Math Cool Thing`;
+  document.title = `${lesson.title} · Math Problem Solver`;
   const needs = prerequisites(topic.id);
   const widget = h('div', { class: 'widget', 'data-testid': 'widget' });
 

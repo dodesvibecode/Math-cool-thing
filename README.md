@@ -1,4 +1,4 @@
-# Math Cool Thing
+# Math Problem Solver
 
 A free, open-source website that teaches math and solves problems. Type a problem, get every step explained, and jump to an interactive lesson for any step you're stuck on.
 

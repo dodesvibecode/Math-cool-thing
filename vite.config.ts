@@ -8,9 +8,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'Math Cool Thing',
-        short_name: 'MathCool',
-        description: 'Learn and solve algebra, step by step, with interactive lessons.',
+        name: 'Math Problem Solver',
+        short_name: 'MathSolver',
+        description: 'Learn and solve math, step by step, with interactive lessons.',
         start_url: './',
         scope: './',
         display: 'standalone',

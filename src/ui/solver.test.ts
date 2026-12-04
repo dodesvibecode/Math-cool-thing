@@ -125,7 +125,7 @@ describe('accessibility', () => {
   });
   test('the page sets a title per grade', () => {
     renderSolver(root, 11);
-    expect(document.title).toBe('Grade 11 · Math Cool Thing');
+    expect(document.title).toBe('Grade 11 · Math Problem Solver');
   });
   test('solving moves focus to the solution', () => {
     solve('2x+3=11');
