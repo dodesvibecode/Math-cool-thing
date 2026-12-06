@@ -4,7 +4,9 @@ export interface Lesson {
   id: string;
   title: string;
   explanation: string;
-  widget: 'balance' | 'number-line' | 'slope-slider' | 'two-lines' | 'expression-tiles' | 'line-forms' | 'parallel-perpendicular' | 'area-model' | 'factor-practice';
+  widget: 'balance' | 'number-line' | 'slope-slider' | 'two-lines' | 'expression-tiles' | 'line-forms' | 'parallel-perpendicular' | 'area-model' | 'factor-practice' | 'try-it' | 'triangle';
+  /** Example problems for the 'try-it' widget; the first one is shown when the lesson opens. */
+  examples?: string[];
 }
 
 export type Grade = 'basics' | 10 | 11 | 12;

@@ -18,13 +18,7 @@ export const topicsForGrade = (g: Grade): Topic[] => topics.filter((t) => t.grad
 
 const PLANNED: Record<string, string[]> = {
   basics: ['polynomials (up to degree 2)', 'exponents'],
-  '10': [
-    'powers and exponent laws',
-    'prime factorization',
-    'functions and relations',
-    'arithmetic sequences',
-    'primary trigonometric ratios',
-  ],
+  '10': [],
   '11': ['quadratic functions and equations', 'rational expressions'],
   '12': [
     'transformations of functions',

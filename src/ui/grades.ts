@@ -17,7 +17,7 @@ export function renderGradePicker(grade: Grade): HTMLElement {
       { class: 'topic-card', 'data-testid': 'topic-card' },
       h('h3', {}, t.title),
       h('ul', { class: 'bc-content' }, ...t.bcContent.map((c) => h('li', {}, c))),
-      t.lessons[0] ? h('a', { class: 'learn', href: `#/lesson/${t.lessons[0].id}` }, 'Start learning') : null,
+      t.lessons[0] ? h('a', { class: 'learn', href: `#/lesson/${t.lessons[0].id}` }, 'Start learning', h('span', { class: 'sr-only' }, `: ${t.title}`)) : null,
     ),
   );
   const soon = comingSoon(grade);
@@ -27,7 +27,9 @@ export function renderGradePicker(grade: Grade): HTMLElement {
     h('h2', {}, 'Learn by grade'),
     tabs,
     h('p', { class: 'course' }, `BC course: ${courseFor(grade)}`),
-    h('div', { class: 'topic-cards' }, ...cards),
+    cards.length > 0
+      ? h('div', { class: 'topic-cards' }, ...cards)
+      : h('p', { class: 'empty-grade', 'data-testid': 'empty-grade' }, `Nothing is built for ${gradeLabel(grade)} yet. Here is what is planned:`),
     soon.length
       ? h('div', { class: 'coming-soon', 'data-testid': 'coming-soon' }, h('h3', {}, 'Coming soon'), h('ul', {}, ...soon.map((s) => h('li', {}, s))))
       : null,
