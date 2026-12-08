@@ -23,5 +23,7 @@ export interface Topic {
   /** Ids of the topics this one needs first. */
   buildsOn: string[];
   lessons: Lesson[];
+  /** One problem to type, shown as an example chip for the topic's grade and in the help list. */
+  example: string;
   solve(p: Problem): Solution;
 }

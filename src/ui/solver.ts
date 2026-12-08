@@ -6,7 +6,7 @@ import type { Method } from '../topics/systems/solve';
 import type { Grade } from '../core/topic';
 import { h, pretty } from './dom';
 import { renderGradePicker } from './grades';
-import { gradeLabel } from '../topics/grades';
+import { GRADES, gradeLabel, topicsForGrade } from '../topics/grades';
 
 /** The last problem typed, so going to a lesson and back doesn't lose your work. */
 let lastProblem = '';
@@ -21,7 +21,11 @@ const METHODS: { id: Method; label: string }[] = [
   { id: 'elimination', label: 'Elimination' },
 ];
 
-const EXAMPLES = ['2x + 3 = 11', '3(x - 2) <= 9', '-2x > 6', 'y = 2x + 1; y = -x + 4', '2x + 3y = 6', '(x+2)(x+3)', 'factor x^2+5x+6', 'gcf of 12 and 18', 'x^3 * x^4', 'f(x) = 2x + 3; f(4)', 'arithmetic sequence 3, 7, 11, 15', 'right triangle opposite 3 adjacent 4'];
+/** One example per topic of the grade, so the chips match what the grade picker shows. */
+const examplesFor = (grade: Grade): { from: Grade; list: string[] } => {
+  const from = topicsForGrade(grade).length ? grade : 10;
+  return { from, list: topicsForGrade(from).map((t) => t.example) };
+};
 
 function stepCard(step: Step, index: number): HTMLElement {
   return h(
@@ -126,8 +130,8 @@ export function renderSolver(root: HTMLElement, grade: Grade = 10): void {
   const examples = h(
     'div',
     { class: 'examples', role: 'group', 'aria-label': 'Examples' },
-    h('span', { class: 'examples-label', 'aria-hidden': 'true' }, 'Try: '),
-    ...EXAMPLES.map((ex) => {
+    h('span', { class: 'examples-label', 'aria-hidden': 'true' }, `Try ${gradeLabel(examplesFor(grade).from)}: `),
+    ...examplesFor(grade).list.map((ex) => {
       const b = h('button', { type: 'button', class: 'chip' }, pretty(ex));
       b.addEventListener('click', () => {
         input.value = ex;
@@ -141,19 +145,14 @@ export function renderSolver(root: HTMLElement, grade: Grade = 10): void {
     'details',
     { class: 'help' },
     h('summary', {}, 'What can I type?'),
-    h(
-      'ul',
-      {},
-      h('li', {}, 'Equations and inequalities: 2x + 3 = 11, 3(x - 2) <= 9'),
-      h('li', {}, 'Simplify or expand: 2x + 3x, (x+2)(x+3)'),
-      h('li', {}, 'Factor: factor x^2 + 5x + 6'),
-      h('li', {}, 'Two equations (a system), separated by a semicolon: y = 2x + 1; y = -x + 4'),
-      h('li', {}, 'Numbers: prime factors of 360, gcf of 12 and 18, lcm of 4 and 6'),
-      h('li', {}, 'Powers: x^3 * x^4, (2x^2)^3, x^5 / x^2, 2^-3'),
-      h('li', {}, 'Functions: f(x) = 2x + 3; f(4), or a relation like {(1,2),(2,3)}'),
-      h('li', {}, 'Sequences: arithmetic sequence 3, 7, 11, 15; term 20'),
-      h('li', {}, 'Right triangles: right triangle opposite 3 adjacent 4, or sin 30'),
-      h('li', {}, 'A line: y = 2x + 1, line through (1,2) and (3,8), parallel to y = 2x + 1 through (4,3)'),
+    h('p', {}, 'Separate two equations with a semicolon. Any line equation also shows its other forms.'),
+    ...GRADES.filter((g) => topicsForGrade(g).length).map((g) =>
+      h(
+        'div',
+        {},
+        h('h3', {}, gradeLabel(g)),
+        h('ul', {}, ...topicsForGrade(g).map((t) => h('li', {}, `${t.title}: `, h('code', {}, pretty(t.example))))),
+      ),
     ),
   );
 
@@ -164,10 +163,7 @@ export function renderSolver(root: HTMLElement, grade: Grade = 10): void {
       { class: 'page' },
       h('h1', { tabindex: '-1' }, 'Math Problem Solver'),
       h('p', { class: 'lead' }, 'Type a math problem. You get every step explained, and a short lesson for any step you want to understand.'),
-      form,
-      preview,
-      examples,
-      help,
+      h('div', { class: 'solver-card' }, form, preview, examples, help),
       result,
       renderGradePicker(grade),
       h(
