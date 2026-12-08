@@ -2,7 +2,7 @@
 
 A free, open-source website that teaches math and solves problems. Type a problem, get every step explained, and jump to an interactive lesson for any step you're stuck on.
 
-It follows the [British Columbia mathematics curriculum](https://curriculum.gov.bc.ca/curriculum/mathematics). Pick a grade (Basics, 10, 11, 12) under the solver to see what is covered. So far: Basics (expressions, linear equations), Grade 10 (linear functions, systems of equations by substitution or elimination, multiplying and factoring polynomials, prime factors/GCF/LCM, exponent laws, functions and relations, arithmetic sequences, primary trigonometric ratios) and Grade 11 inequalities. It runs entirely in your browser: no account, no server, and it works offline once loaded.
+It follows the [British Columbia mathematics curriculum](https://curriculum.gov.bc.ca/curriculum/mathematics). Pick a grade (Basics, 10, 11, 12) under the solver to see what is covered. So far: Basics (expressions, linear equations), Grade 10 (linear functions, systems of equations by substitution or elimination, multiplying and factoring polynomials, prime factors/GCF/LCM, exponent laws, functions and relations, arithmetic sequences, primary trigonometric ratios) and Grade 11 inequalities. It runs entirely in your browser: no account, no server, and it works offline once loaded. The **Français** button at the top switches the whole site, steps and lessons included, to French (it always opens in English; problems are still typed with the English keywords shown in the examples).
 
 ## Try it
 

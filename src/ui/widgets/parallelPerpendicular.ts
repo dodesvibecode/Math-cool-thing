@@ -2,6 +2,7 @@ import '../jsxgraph.css';
 import { formsOf, parallelThrough, perpendicularThrough } from '../../topics/lines/exact';
 import { fraction } from 'mathjs';
 import { h } from '../dom';
+import { t } from '../i18n';
 
 export async function mount(el: HTMLElement): Promise<void> {
   const JXG = (await import('jsxgraph')).default;
@@ -15,8 +16,8 @@ export async function mount(el: HTMLElement): Promise<void> {
     showCopyright: false,
     showNavigation: false,
   });
-  const m = board.create('slider', [[-9.5, -10.5], [-5.5, -10.5], [-4, 2, 4]], { name: 'slope m', snapWidth: 0.5 });
-  const b = board.create('slider', [[-9.5, -12], [-5.5, -12], [-8, 0, 8]], { name: 'intercept b', snapWidth: 1 });
+  const m = board.create('slider', [[-9.5, -10.5], [-5.5, -10.5], [-4, 2, 4]], { name: t('slope m'), snapWidth: 0.5 });
+  const b = board.create('slider', [[-9.5, -12], [-5.5, -12], [-8, 0, 8]], { name: t('intercept b'), snapWidth: 1 });
   const p = board.create('point', [3, 3], { name: 'P', size: 5, snapToGrid: true, snapSizeX: 1, snapSizeY: 1 });
   const mv = () => m.Value();
   board.create('functiongraph', [(x: number) => mv() * x + b.Value()], { strokeWidth: 3, strokeColor: '#2563eb' });
@@ -39,9 +40,9 @@ export async function mount(el: HTMLElement): Promise<void> {
     const perp = formsOf(perpendicularThrough(given, pt), pt);
     const given_ = formsOf(given);
     label.replaceChildren(
-      h('p', {}, `Given: ${given_.slopeIntercept}`),
-      h('p', {}, `Parallel through P: ${par.slopeIntercept ?? par.general}`),
-      h('p', {}, `Perpendicular through P: ${perp.slopeIntercept ?? perp.general}`),
+      h('p', {}, 'Given: ', given_.slopeIntercept ?? given_.general),
+      h('p', {}, 'Parallel through P: ', par.slopeIntercept ?? par.general),
+      h('p', {}, 'Perpendicular through P: ', perp.slopeIntercept ?? perp.general),
     );
   };
   board.on('update', update);

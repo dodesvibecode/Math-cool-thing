@@ -23,7 +23,7 @@ export function areaCells(a: string, b: string): { cells: string[][]; sum: strin
 export function mount(el: HTMLElement): void {
   const field = (label: string, value: string) => {
     const input = h('input', { type: 'text', value, autocomplete: 'off', 'aria-label': label, size: '10' }) as HTMLInputElement;
-    return { input, wrap: h('label', { class: 'field' }, `${label} `, input) };
+    return { input, wrap: h('label', { class: 'field' }, label, ' ', input) };
   };
   const a = field('First bracket', 'x + 2');
   const b = field('Second bracket', 'x + 3');
@@ -40,7 +40,7 @@ export function mount(el: HTMLElement): void {
     );
     out.replaceChildren(
       h('div', { class: 'scroll-x' }, h('table', { class: 'area-model' }, head, ...rows)),
-      h('p', { class: 'answer' }, `Add the pieces: ${r.sum}`),
+      h('p', { class: 'answer' }, 'Add the pieces: ', r.sum),
     );
   };
   for (const f of [a, b]) f.input.addEventListener('input', update);

@@ -2,6 +2,7 @@ import { parseProblem } from '../../core/parse';
 import { verifyAnswer } from '../../core/verify';
 import { numberLineRange, solveInequality } from '../../topics/inequalities/rules';
 import { h, pretty } from '../dom';
+import { t } from '../i18n';
 
 const NS = 'http://www.w3.org/2000/svg';
 const MIN = -10;
@@ -46,10 +47,10 @@ export function mount(el: HTMLElement): void {
   const refresh = () => {
     problem = parseProblem(input.value);
     if ('error' in problem || problem.kind !== 'inequality' || problem.variables.length !== 1) {
-      status.textContent = 'Type a one-letter inequality, like 2x + 3 < 11.';
+      status.textContent = t('Type a one-letter inequality, like 2x + 3 < 11.');
     } else {
       const s = solveInequality(problem);
-      status.textContent = s.answer ? `Solution: ${pretty(s.answer)}` : (s.message ?? '');
+      status.textContent = s.answer ? `${t('Solution:')} ${pretty(s.answer)}` : t(s.message ?? '');
     }
     draw();
     test();
@@ -58,7 +59,7 @@ export function mount(el: HTMLElement): void {
     const v = Number(probe.value);
     if ('error' in problem || problem.kind !== 'inequality') return void (probeText.textContent = '');
     const ok = verifyAnswer(problem, problem.variable, v);
-    probeText.textContent = `${problem.variable} = ${v}: ${ok ? 'works ✓' : "doesn't work ✗"}`;
+    probeText.textContent = `${problem.variable} = ${v}: ${t(ok ? 'works ✓' : "doesn't work ✗")}`;
   };
 
   el.append(

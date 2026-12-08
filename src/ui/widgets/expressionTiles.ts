@@ -24,7 +24,7 @@ export function mount(el: HTMLElement): void {
     }
     const s = solveExpression(p);
     out.append(
-      ...s.steps.map((st) => h('p', { class: 'step-math' }, `${pretty(st.before)}  →  ${pretty(st.after)}  (${st.reason})`)),
+      ...s.steps.map((st) => h('p', { class: 'step-math' }, pretty(st.before), '  →  ', pretty(st.after), '  (', st.reason, ')')),
     );
     const ans = s.answer ? parseProblem(s.answer) : null;
     const lin = ans && !('error' in ans) ? toLinear(ans.sides[0]) : null;
@@ -42,7 +42,7 @@ export function mount(el: HTMLElement): void {
       }
       out.append(row);
     }
-    out.append(h('p', { class: 'answer' }, `Simplified: ${s.answer}`));
+    out.append(h('p', { class: 'answer' }, 'Simplified: ', s.answer ?? ''));
   };
 
   el.append(h('div', { class: 'row' }, input, h('button', { type: 'button', id: 'tiles-go' }, 'Combine')), out);

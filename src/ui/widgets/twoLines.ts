@@ -2,6 +2,7 @@ import '../jsxgraph.css';
 import { intersection } from '../../topics/systems/solve';
 import { lineFromSlopeIntercept } from '../../topics/lines/line';
 import { h } from '../dom';
+import { t } from '../i18n';
 
 const line = (m: number, b: number) => ({ slope: m, yIntercept: b, xIntercept: m === 0 ? null : -b / m, vertical: false });
 
@@ -33,11 +34,11 @@ export async function mount(el: HTMLElement): Promise<void> {
 
   const update = () => {
     const r = hit();
-    const eqs = `${lineFromSlopeIntercept(m1.Value(), b1.Value())}   and   ${lineFromSlopeIntercept(m2.Value(), b2.Value())}`;
+    const eqs = `${lineFromSlopeIntercept(m1.Value(), b1.Value())}   ${t('and')}   ${lineFromSlopeIntercept(m2.Value(), b2.Value())}`;
     label.textContent =
       typeof r === 'string'
-        ? `${eqs}: ${r === 'parallel' ? 'parallel, so no solution' : 'the same line, so infinitely many solutions'}`
-        : `${eqs}: they cross at (${Number(r.x.toFixed(2))}, ${Number(r.y.toFixed(2))})`;
+        ? `${eqs}: ${t(r === 'parallel' ? 'parallel, so no solution' : 'the same line, so infinitely many solutions')}`
+        : `${eqs}: ${t('they cross at')} (${Number(r.x.toFixed(2))}, ${Number(r.y.toFixed(2))})`;
   };
   board.on('update', update);
   update();

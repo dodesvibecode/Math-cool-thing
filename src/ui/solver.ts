@@ -4,7 +4,8 @@ import type { Solution, Step } from '../core/types';
 import { solveAny } from '../topics';
 import type { Method } from '../topics/systems/solve';
 import type { Grade } from '../core/topic';
-import { h, pretty } from './dom';
+import { h, pretty, raw } from './dom';
+import { t as tr } from './i18n';
 import { renderGradePicker } from './grades';
 import { GRADES, gradeLabel, topicsForGrade } from '../topics/grades';
 
@@ -31,10 +32,10 @@ function stepCard(step: Step, index: number): HTMLElement {
   return h(
     'li',
     { class: 'step', 'data-testid': 'step' },
-    h('div', { class: 'step-name' }, `${index + 1}. ${step.ruleName}`),
-    h('p', { class: 'step-reason' }, `${step.reason}.`),
-    h('code', { class: 'step-math' }, `${pretty(step.before)}  →  ${pretty(step.after)}`),
-    h('a', { class: 'learn', href: `#/lesson/${step.lessonId}` }, 'Learn this', h('span', { class: 'sr-only' }, `: ${step.ruleName}`)),
+    h('div', { class: 'step-name' }, `${index + 1}. `, step.ruleName),
+    h('p', { class: 'step-reason' }, step.reason, '.'),
+    h('code', { class: 'step-math' }, pretty(step.before), '  →  ', pretty(step.after)),
+    h('a', { class: 'learn', href: `#/lesson/${step.lessonId}` }, 'Learn this', h('span', { class: 'sr-only' }, ': ', step.ruleName)),
   );
 }
 
@@ -132,7 +133,7 @@ export function renderSolver(root: HTMLElement, grade: Grade = 10): void {
     { class: 'examples', role: 'group', 'aria-label': 'Examples' },
     h('span', { class: 'examples-label', 'aria-hidden': 'true' }, `Try ${gradeLabel(examplesFor(grade).from)}: `),
     ...examplesFor(grade).list.map((ex) => {
-      const b = h('button', { type: 'button', class: 'chip' }, pretty(ex));
+      const b = h('button', { type: 'button', class: 'chip' }, raw(pretty(ex)));
       b.addEventListener('click', () => {
         input.value = ex;
         input.dispatchEvent(new Event('input', { bubbles: true }));
@@ -151,12 +152,12 @@ export function renderSolver(root: HTMLElement, grade: Grade = 10): void {
         'div',
         {},
         h('h3', {}, gradeLabel(g)),
-        h('ul', {}, ...topicsForGrade(g).map((t) => h('li', {}, `${t.title}: `, h('code', {}, pretty(t.example))))),
+        h('ul', {}, ...topicsForGrade(g).map((t) => h('li', {}, t.title, ': ', h('code', {}, raw(pretty(t.example)))))),
       ),
     ),
   );
 
-  document.title = `${gradeLabel(grade)} · Math Problem Solver`;
+  document.title = `${tr(gradeLabel(grade))} · ${tr('Math Problem Solver')}`;
   root.replaceChildren(
     h(
       'main',

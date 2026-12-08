@@ -2,19 +2,20 @@ import { lessonById, prerequisites, topicForLesson } from '../topics';
 import { gradeLabel, topicsForGrade } from '../topics/grades';
 import { gradeHref } from './route';
 import { h } from './dom';
+import { t } from './i18n';
 import { mountWidget } from './widgets';
 
 export async function renderLesson(root: HTMLElement, lessonId: string): Promise<void> {
   const lesson = lessonById(lessonId);
   if (!lesson) {
-    document.title = 'Lesson not found · Math Problem Solver';
+    document.title = `${t('Lesson not found')} · ${t('Math Problem Solver')}`;
     root.replaceChildren(
       h('main', { class: 'page' }, h('h1', { tabindex: '-1' }, 'Lesson not found'), h('a', { href: '#/' }, 'Back to the solver')),
     );
     return;
   }
   const topic = topicForLesson(lessonId)!;
-  document.title = `${lesson.title} · Math Problem Solver`;
+  document.title = `${t(lesson.title)} · ${t('Math Problem Solver')}`;
   const needs = prerequisites(topic.id);
   const widget = h('div', { class: 'widget', 'data-testid': 'widget' });
   // Previous / next walk through every lesson of the grade, in the order the grade page lists them.
@@ -28,7 +29,7 @@ export async function renderLesson(root: HTMLElement, lessonId: string): Promise
       'main',
       { class: 'page narrow' },
       h('a', { class: 'back', href: gradeHref(topic.grade) }, `← Back to the solver`),
-      h('p', { class: 'topic' }, `${gradeLabel(topic.grade)} · ${topic.title}`),
+      h('p', { class: 'topic' }, gradeLabel(topic.grade), ' · ', topic.title),
       h('h1', { tabindex: '-1' }, lesson.title),
       h('p', { class: 'explanation' }, lesson.explanation),
       widget,

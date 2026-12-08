@@ -21,7 +21,7 @@ export function formsFromPointSlope(m: string, x1: string, y1: string): Forms | 
 export function mount(el: HTMLElement): void {
   const field = (label: string, value: string) => {
     const input = h('input', { type: 'text', value, inputmode: 'text', autocomplete: 'off', 'aria-label': label, size: '6' }) as HTMLInputElement;
-    return { input, wrap: h('label', { class: 'field' }, `${label} `, input) };
+    return { input, wrap: h('label', { class: 'field' }, label, ' ', input) };
   };
   const m = field('slope m', '2');
   const x = field('x₁', '1');
@@ -35,9 +35,9 @@ export function mount(el: HTMLElement): void {
         : h(
             'ul',
             {},
-            h('li', {}, `Slope-intercept: ${f.slopeIntercept}`),
-            h('li', {}, `Point-slope: ${f.pointSlope}`),
-            h('li', {}, `General: ${f.general}`),
+            h('li', {}, 'Slope-intercept: ', f.slopeIntercept),
+            h('li', {}, 'Point-slope: ', f.pointSlope),
+            h('li', {}, 'General: ', f.general),
           ),
     );
   };

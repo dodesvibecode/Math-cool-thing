@@ -3,6 +3,7 @@ import type { Problem } from '../../core/types';
 import { applyToBothSides, balanceState } from '../../topics/linear-equations/balance';
 import { solveEquation } from '../../topics/linear-equations/rules';
 import { h, pretty } from '../dom';
+import { t } from '../i18n';
 
 const OPS = { '+': 'Add', '-': 'Subtract', '*': 'Multiply by', '/': 'Divide by' } as const;
 
@@ -28,7 +29,7 @@ export function mount(el: HTMLElement): void {
     left.textContent = pretty(s.left);
     right.textContent = pretty(s.right);
     const done = target !== null && `${s.left} = ${s.right}` === target;
-    status.textContent = done ? `Solved: ${target}` : 'Do the same thing to both sides to get x alone.';
+    status.textContent = done ? `${t('Solved:')} ${target}` : t('Do the same thing to both sides to get x alone.');
   };
 
   el.append(
@@ -42,7 +43,7 @@ export function mount(el: HTMLElement): void {
   el.querySelector('#balance-set')!.addEventListener('click', () => {
     const p = parseProblem(eq.value);
     if ('error' in p || p.kind !== 'equation' || p.variables.length > 1) {
-      status.textContent = 'Type a one-letter equation, like 2x + 3 = 11.';
+      status.textContent = t('Type a one-letter equation, like 2x + 3 = 11.');
       return;
     }
     problem = p;
@@ -53,12 +54,12 @@ export function mount(el: HTMLElement): void {
   el.querySelector('#balance-do')!.addEventListener('click', () => {
     const n = Number(amount.value);
     const kind = op.value as keyof typeof OPS;
-    if (amount.value === '' || !Number.isFinite(n)) return void (status.textContent = 'Type a number first.');
+    if (amount.value === '' || !Number.isFinite(n)) return void (status.textContent = t('Type a number first.'));
     if ((kind === '/' || kind === '*') && n === 0) {
-      return void (status.textContent = kind === '/' ? "You can't divide by zero." : 'Multiplying by 0 would wipe out the equation. Try another number.');
+      return void (status.textContent = t(kind === '/' ? "You can't divide by zero." : 'Multiplying by 0 would wipe out the equation. Try another number.'));
     }
     problem = applyToBothSides(problem, kind, n);
-    log.append(h('li', {}, `${OPS[kind]} ${n} on both sides`));
+    log.append(h('li', {}, OPS[kind], ` ${n} `, 'on both sides'));
     draw();
   });
   draw();

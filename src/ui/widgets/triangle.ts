@@ -1,4 +1,5 @@
 import { h } from '../dom';
+import { t as tr } from '../i18n';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const svg = (tag: string, attrs: Record<string, string>, text?: string): SVGElement => {
@@ -32,8 +33,8 @@ export function mount(el: HTMLElement): void {
     const a = Number(angle.value);
     const c = Number(hyp.value);
     const t = triangleValues(a, c);
-    angleLabel.textContent = `Angle A: ${a}°`;
-    hypLabel.textContent = `Hypotenuse: ${c}`;
+    angleLabel.textContent = `${tr('Angle A:')} ${a}°`;
+    hypLabel.textContent = `${tr('Hypotenuse:')} ${c}`;
     const scale = 20;
     const x0 = 40;
     const y0 = 215;
@@ -45,18 +46,18 @@ export function mount(el: HTMLElement): void {
     const lx = (x0 + x1) / 2 - 10 * Math.sin(r);
     const ly = (y0 + y1) / 2 - 10 * Math.cos(r);
     picture.replaceChildren(
-      svg('title', {}, `Right triangle with angle A of ${a} degrees, hypotenuse ${c}, opposite ${f(t.opp)} and adjacent ${f(t.adj)}`),
+      svg('title', {}, tr(`Right triangle with angle A of ${a} degrees, hypotenuse ${c}, opposite ${f(t.opp)} and adjacent ${f(t.adj)}`)),
       svg('polygon', { points: `${x0},${y0} ${x1},${y0} ${x1},${y1}`, fill: 'none', stroke: 'currentColor', 'stroke-width': '2' }),
       svg('rect', { x: String(x1 - 12), y: String(y0 - 12), width: '12', height: '12', fill: 'none', stroke: 'currentColor' }),
       svg('text', { x: String(x0 + 28), y: String(y0 - 6), fill: 'currentColor', 'font-size': '14' }, 'A'),
-      svg('text', { x: String((x0 + x1) / 2 - 20), y: String(y0 + 20), fill: 'currentColor', 'font-size': '14' }, `adjacent ${f(t.adj)}`),
-      svg('text', { x: String(x1 + 6), y: String((y0 + y1) / 2), fill: 'currentColor', 'font-size': '14' }, `opposite ${f(t.opp)}`),
-      svg('text', { x: String(lx), y: String(ly), fill: 'currentColor', 'font-size': '14', 'text-anchor': 'end' }, `hypotenuse ${c}`),
+      svg('text', { x: String((x0 + x1) / 2 - 20), y: String(y0 + 20), fill: 'currentColor', 'font-size': '14' }, `${tr('adjacent')} ${f(t.adj)}`),
+      svg('text', { x: String(x1 + 6), y: String((y0 + y1) / 2), fill: 'currentColor', 'font-size': '14' }, `${tr('opposite')} ${f(t.opp)}`),
+      svg('text', { x: String(lx), y: String(ly), fill: 'currentColor', 'font-size': '14', 'text-anchor': 'end' }, `${tr('hypotenuse')} ${c}`),
     );
     out.replaceChildren(
-      h('p', { class: 'step-math' }, `sin ${a}° = opposite / hypotenuse = ${f(t.opp)} / ${c} ≈ ${f(t.sin, 4)}`),
-      h('p', { class: 'step-math' }, `cos ${a}° = adjacent / hypotenuse = ${f(t.adj)} / ${c} ≈ ${f(t.cos, 4)}`),
-      h('p', { class: 'step-math' }, `tan ${a}° = opposite / adjacent = ${f(t.opp)} / ${f(t.adj)} ≈ ${f(t.tan, 4)}`),
+      h('p', { class: 'step-math' }, `sin ${a}° = `, 'opposite / hypotenuse', ` = ${f(t.opp)} / ${c} ≈ ${f(t.sin, 4)}`),
+      h('p', { class: 'step-math' }, `cos ${a}° = `, 'adjacent / hypotenuse', ` = ${f(t.adj)} / ${c} ≈ ${f(t.cos, 4)}`),
+      h('p', { class: 'step-math' }, `tan ${a}° = `, 'opposite / adjacent', ` = ${f(t.opp)} / ${f(t.adj)} ≈ ${f(t.tan, 4)}`),
       h('p', { class: 'message' }, 'Change the hypotenuse: the sides change, but the three ratios stay the same.'),
     );
   };

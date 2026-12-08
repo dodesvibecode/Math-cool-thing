@@ -43,7 +43,8 @@ Then add it to the topic's rule list **in the position it should be tried**. The
 1. Create `src/topics/<id>/` with `rules.ts` (or a solver), `lesson.ts` (one `Lesson` with a short explanation) and tests.
 2. Register it in `src/topics/index.ts` with `buildsOn: [...]` listing the topic ids it needs first, plus `grade` (`'basics'`, 10, 11 or 12), `course` (the BC course name) and `bcContent` (2-4 short phrases copied from the official [BC curriculum](https://curriculum.gov.bc.ca/curriculum/mathematics) content page for that course) and `example` (one problem to type: it becomes the example chip for that grade and a line in "What can I type?", and a test checks it solves). If the topic was listed in `comingSoon` in `src/topics/grades.ts`, remove that entry.
 3. If the lesson needs a new widget, add it in `src/ui/widgets/` and to `mountWidget`. Keep its logic in a pure function with a unit test.
-4. `src/topics/registry.test.ts` checks that every step links to a lesson that exists and that "builds on" links never loop.
+4. Add French for every new English string a user can see (step names, reasons, messages, lesson text) to `src/ui/fr.ts`: exact strings in `exact`, strings with numbers in `patterns`, topic and lesson text under its id. `src/ui/french.test.ts` runs every example in French and fails on anything left in English. Wrap example problems the user types in `raw()` so they are never translated.
+5. `src/topics/registry.test.ts` checks that every step links to a lesson that exists and that "builds on" links never loop.
 
 ## Ground rules
 

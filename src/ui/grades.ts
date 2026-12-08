@@ -18,7 +18,7 @@ export function renderGradePicker(grade: Grade): HTMLElement {
       // The title link stretches over the whole card (see styles.css), so the card is one big target.
       h('h3', {}, h('a', { class: 'card-link', href: `#/lesson/${t.lessons[0].id}` }, t.title)),
       h('ul', { class: 'bc-content' }, ...t.bcContent.map((c) => h('li', {}, c))),
-      h('p', { class: 'card-meta' }, `${t.lessons.length} ${t.lessons.length === 1 ? 'lesson' : 'lessons'} →`),
+      h('p', { class: 'card-meta' }, t.lessons.length === 1 ? '1 lesson →' : `${t.lessons.length} lessons →`),
     ),
   );
   const soon = comingSoon(grade);
@@ -27,7 +27,7 @@ export function renderGradePicker(grade: Grade): HTMLElement {
     { class: 'grades', 'aria-labelledby': 'grades-title' },
     h('h2', { id: 'grades-title' }, 'Learn by grade'),
     tabs,
-    h('p', { class: 'course' }, `BC course: ${courseFor(grade)}`),
+    h('p', { class: 'course' }, 'BC course: ', courseFor(grade)),
     cards.length > 0
       ? h('div', { class: 'topic-cards' }, ...cards)
       : h('p', { class: 'empty-grade', 'data-testid': 'empty-grade' }, `Nothing is built for ${gradeLabel(grade)} yet. Here is what is planned:`),
