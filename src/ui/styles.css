@@ -1,17 +1,19 @@
 :root {
   --bg: #fafaf7; --fg: #1c1c1a; --muted: #6b6b66; --card: #ffffff; --line: #deded8;
   --accent: #2563eb; --accent-fg: #ffffff; --ok: #15803d; --warn: #b45309; --err: #b91c1c;
+  --accent-soft: #eef3ff; --shadow: 0 1px 2px #0000000d, 0 4px 16px #0000000a;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #161615; --fg: #ececE6; --muted: #a3a39c; --card: #20201e; --line: #3a3a36;
     --accent: #6ea0ff; --accent-fg: #0b1220; --ok: #4ade80; --warn: #fbbf24; --err: #f87171;
+    --accent-soft: #1c2436; --shadow: none;
   }
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--fg); overflow-x: hidden; }
 body { font: 1.0625rem/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; }
-.page { max-width: 42rem; margin: 0 auto; padding: 1.25rem 16px 4rem; }
+.page { max-width: 60rem; margin: 0 auto; padding: 1.25rem 16px 4rem; }
 h1 { font-size: 1.7rem; margin: 0.2rem 0 0.4rem; }
 h2 { font-size: 1.1rem; }
 .lead, .topic, .examples { color: var(--muted); }
@@ -89,3 +91,43 @@ input[type=text], input[type=number], select { min-height: 2.75rem; }
 .site-footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media (forced-colors: active) { .grade-tab[aria-current='page'] { outline: 2px solid; } }
+
+/* Layout: a centred reading column for solving and lessons, a wider grid for topics. */
+.page > :not(.grades):not(.site-footer) { max-width: 44rem; margin-left: auto; margin-right: auto; }
+.page > .grades, .page > .site-footer { max-width: 60rem; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -0.01em; }
+.solver-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 0.25rem 1.25rem 0.5rem; box-shadow: var(--shadow); }
+.solver-card #problem { font-size: 1.2rem; }
+.solver-card label[for=problem] { margin-top: 1rem; }
+
+/* Steps: a numbered column, before over after. */
+.step { border-left: 4px solid var(--accent); }
+.step-math { background: var(--accent-soft); border-radius: 8px; padding: 0.5rem 0.7rem; }
+.answer { background: var(--card); border: 2px solid var(--ok); border-radius: 12px; padding: 0.8rem 1rem; }
+
+/* Topic cards: a responsive grid, the whole card is the link. */
+.grades { margin-top: 3rem; }
+.grades h2 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+.topic-cards { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.topic-card { position: relative; display: flex; flex-direction: column; border-radius: 12px; padding: 1rem 1.1rem; box-shadow: var(--shadow); transition: border-color 0.15s, transform 0.15s; }
+.topic-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.topic-card:focus-within { border-color: var(--accent); outline: 3px solid var(--accent); outline-offset: 2px; }
+.card-link { color: var(--fg); text-decoration: none; }
+.card-link::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
+.card-link:focus-visible { outline: none; }
+.bc-content { flex: 1; font-size: 0.95rem; }
+.card-meta { margin: 0; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+.planned { list-style: none; padding: 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.planned-card { border: 1px dashed var(--line); border-radius: 12px; padding: 0.7rem 1rem; }
+
+/* Lesson pager */
+.pager { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 2rem; }
+.pager a { display: flex; flex-direction: column; flex: 1; max-width: 48%; padding: 0.7rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); text-decoration: none; font-weight: 600; }
+.pager .pager-next { text-align: right; margin-left: auto; }
+.pager-label { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+.help h3 { font-size: 0.95rem; margin: 0.75rem 0 0.25rem; }
+.help code { font-family: ui-monospace, monospace; color: var(--fg); }
+@media (forced-colors: active) { .topic-card, .planned-card, .solver-card { border: 1px solid CanvasText; } }
+.page.narrow { max-width: 44rem; }
+.preview:empty { min-height: 0; }
+.triangle-svg { display: block; max-width: 26rem; margin: 0 auto; }

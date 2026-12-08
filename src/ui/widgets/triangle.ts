@@ -39,6 +39,11 @@ export function mount(el: HTMLElement): void {
     const y0 = 215;
     const x1 = x0 + t.adj * scale;
     const y1 = y0 - t.opp * scale;
+    // Fit the picture to the triangle so there is no empty band above it, and keep the hypotenuse label off the line.
+    picture.setAttribute('viewBox', `0 ${y1 - 20} 360 ${y0 - y1 + 50}`);
+    const r = (a * Math.PI) / 180;
+    const lx = (x0 + x1) / 2 - 10 * Math.sin(r);
+    const ly = (y0 + y1) / 2 - 10 * Math.cos(r);
     picture.replaceChildren(
       svg('title', {}, `Right triangle with angle A of ${a} degrees, hypotenuse ${c}, opposite ${f(t.opp)} and adjacent ${f(t.adj)}`),
       svg('polygon', { points: `${x0},${y0} ${x1},${y0} ${x1},${y1}`, fill: 'none', stroke: 'currentColor', 'stroke-width': '2' }),
@@ -46,7 +51,7 @@ export function mount(el: HTMLElement): void {
       svg('text', { x: String(x0 + 28), y: String(y0 - 6), fill: 'currentColor', 'font-size': '14' }, 'A'),
       svg('text', { x: String((x0 + x1) / 2 - 20), y: String(y0 + 20), fill: 'currentColor', 'font-size': '14' }, `adjacent ${f(t.adj)}`),
       svg('text', { x: String(x1 + 6), y: String((y0 + y1) / 2), fill: 'currentColor', 'font-size': '14' }, `opposite ${f(t.opp)}`),
-      svg('text', { x: String((x0 + x1) / 2 - 50), y: String((y0 + y1) / 2 - 10), fill: 'currentColor', 'font-size': '14' }, `hypotenuse ${c}`),
+      svg('text', { x: String(lx), y: String(ly), fill: 'currentColor', 'font-size': '14', 'text-anchor': 'end' }, `hypotenuse ${c}`),
     );
     out.replaceChildren(
       h('p', { class: 'step-math' }, `sin ${a}° = opposite / hypotenuse = ${f(t.opp)} / ${c} ≈ ${f(t.sin, 4)}`),
